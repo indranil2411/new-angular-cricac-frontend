@@ -8,5 +8,9 @@ export const routes: Routes = [
   // {
   //   path: 'dashboard',
   //   loadChildren: () => import('./features/dashboard/dashboard.routes').then(m => m.routes),
-  // }
+  // },
+  {
+    path: 'login',
+    loadComponent: () => import('./pages/login.component/login.component').then(m => m.LoginComponent),
+  }
 ];

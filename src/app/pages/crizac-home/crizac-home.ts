@@ -1,11 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 
-import { NavbarComponent } from '../../shared/components/navbar/navbar.component';
-import { FooterComponent } from '../../shared/components/footer/footer.component';
+import { SharedModule } from '../../shared/shared.module';
 
 @Component({
   selector: 'app-crizac-home',
-  imports: [NavbarComponent, FooterComponent],
+  imports: [SharedModule],
   templateUrl: './crizac-home.html',
   styleUrl: './crizac-home.css',
 })
