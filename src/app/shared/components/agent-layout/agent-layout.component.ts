@@ -14,8 +14,8 @@ import { SidebarService } from '../../../core/services/sidebar/sidebar.service';
       <div 
         [class.w-64]="!sidebarService.isCollapsed()" 
         [class.w-0]="sidebarService.isCollapsed()"
-        class="transition-all duration-300 ease-in-out overflow-hidden border-r border-gray-200 bg-white">
-        <app-agent-sidebar class="w-64 block"></app-agent-sidebar>
+        class="h-full transition-all duration-300 ease-in-out overflow-hidden border-r border-gray-200 bg-white">
+        <app-agent-sidebar class="w-64 block h-full"></app-agent-sidebar>
       </div>
 
       <div class="flex-grow flex flex-col min-w-0">

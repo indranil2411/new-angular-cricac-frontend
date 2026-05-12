@@ -9,7 +9,7 @@ import { Router } from '@angular/router';
   templateUrl: './agent-sidebar.component.html'
 })
 export class AgentSidebarComponent {
-  activeMenu = signal<string | null>('mail');
+  activeMenu = signal<string | null>('');
 
   isMailOpen = () => this.activeMenu() === 'mail';
   isEnquiryOpen = () => this.activeMenu() === 'enquiry';

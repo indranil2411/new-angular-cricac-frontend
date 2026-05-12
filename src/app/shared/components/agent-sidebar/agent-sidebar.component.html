@@ -1,11 +1,11 @@
-<aside class="w-64 bg-white flex flex-col z-20 overflow-y-auto scrollbar-hide">
-    <!-- Logo Section -->
-    <div class="p-6 border-b border-gray-100 flex items-center justify-center">
+<aside class="w-64 bg-white flex flex-col z-20 h-full overflow-hidden">
+    <!-- Logo Section (Sticky Top) -->
+    <div class="p-6 border-b border-gray-100 flex items-center justify-center shrink-0">
         <img src="/assets/img/svg/crizac-logo.svg" alt="Crizac" class="h-8">
     </div>
 
-    <!-- Navigation -->
-    <nav class="flex-grow p-4 space-y-1">
+    <!-- Navigation (Scrollable) -->
+    <nav class="flex-grow p-4 space-y-1 overflow-y-auto scrollbar-hide">
         <!-- Dashboard (Active) -->
         <div (click)="goToDashboard()"
             class="flex items-center justify-between px-4 py-3 rounded-lg cursor-pointer transition-all bg-[#FFF5F1] group relative">
@@ -187,8 +187,8 @@
         </div>
     </nav>
 
-    <!-- Footer -->
-    <div class="p-6 border-t border-gray-100 text-center">
+    <!-- Footer (Sticky Bottom) -->
+    <div class="p-6 border-t border-gray-100 text-center bg-white shrink-0">
         <p class="text-[11px] text-gray-400 font-medium leading-relaxed">
             © 2026 <span class="font-bold text-gray-500">Crizac Limited</span> - All Rights Reserved.<br>
             V : 0.0.37
