@@ -12,6 +12,44 @@
   scrollbar-width: none;
 }
 
+/* Notice Modal Custom Styles */
+::ng-deep .notice-modal-popup {
+    border-radius: 1.5rem !important;
+    padding: 2rem !important;
+}
+
+::ng-deep .notice-modal-title {
+    font-size: 1.25rem !important;
+    font-weight: 700 !important;
+    color: #1B254B !important;
+    text-align: left !important;
+    padding-left: 0 !important;
+    margin-bottom: 1.5rem !important;
+}
+
+::ng-deep .notice-modal-html {
+    text-align: left !important;
+    font-size: 0.95rem !important;
+    color: #4A5568 !important;
+}
+
+::ng-deep .notice-modal-html img {
+    max-width: 100% !important;
+    height: auto !important;
+    border-radius: 0.75rem !important;
+    margin-top: 1rem !important;
+}
+
+::ng-deep .swal2-close {
+    color: #FF6525 !important;
+    font-size: 2.5rem !important;
+    outline: none !important;
+}
+
+::ng-deep .swal2-close:hover {
+    color: #e55a20 !important;
+}
+
 table {
   border-collapse: separate;
   border-spacing: 0;

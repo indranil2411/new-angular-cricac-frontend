@@ -18,9 +18,13 @@ import { SidebarService } from '../../../core/services/sidebar/sidebar.service';
 
       <!-- Sidebar Container -->
       <div 
-        [class]="sidebarService.isCollapsed() ? '-translate-x-full md:w-0' : 'translate-x-0 md:w-64'"
-        class="fixed md:relative h-full z-50 transition-all duration-300 ease-in-out border-r border-gray-200 bg-white transform md:translate-x-0 shadow-xl md:shadow-none">
-        <app-agent-sidebar class="w-[280px] md:w-64 block h-full"></app-agent-sidebar>
+        [class.translate-x-0]="!sidebarService.isCollapsed()"
+        [class.-translate-x-full]="sidebarService.isCollapsed()"
+        [class.md:w-64]="!sidebarService.isCollapsed()"
+        [class.md:w-0]="sidebarService.isCollapsed()"
+        [class.md:border-none]="sidebarService.isCollapsed()"
+        class="fixed md:relative h-full z-50 transition-all duration-300 ease-in-out border-r border-gray-200 bg-white transform md:translate-x-0 shadow-xl md:shadow-none overflow-hidden">
+        <app-agent-sidebar class="w-[280px] md:w-64 block h-full shrink-0"></app-agent-sidebar>
       </div>
 
       <!-- Content Container -->

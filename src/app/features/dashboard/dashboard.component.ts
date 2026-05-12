@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { LocalStorageService } from '../../core/services/localStorage/localStorage.service';
 import { AgentLayoutComponent } from '../../shared/components/agent-layout/agent-layout.component';
 import { DashboardService } from '../../core/services/dashboard.service';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-dashboard',
@@ -21,7 +22,17 @@ export class DashboardComponent implements OnInit {
     { key: 'totalFake', label: 'Case Closed (Inc. Not Processed)', count: 0, icon: 'lock', color: '#EF4444', bgColor: '#FEF2F2' }
   ]);
 
+  notices = signal<any[]>([]);
+  universityDeadlines = signal<any[]>([
+    { university: 'Anglia Ruskin University', intake: 'January/February 2026', courseType: 'Postgraduate', deadline: '-' },
+    { university: 'Anglia Ruskin University', intake: 'May/June 2026', courseType: 'Postgraduate', deadline: '10/04/2026' },
+    { university: 'Anglia Ruskin University', intake: 'January/February 2026', courseType: 'Postgraduate', deadline: '-' },
+    { university: 'Anglia Ruskin University - London Campus', intake: 'May/June 2026', courseType: 'Postgraduate', deadline: '10/04/2026' },
+    { university: 'Arden University', intake: 'May/June 2026', courseType: 'Postgraduate', deadline: '-' }
+  ]);
+
   latestApplications = [
+    // ... (keep current mock data for now)
     {
       camsId: '1414219',
       student: 'Deepak Kumar',
@@ -75,6 +86,7 @@ export class DashboardComponent implements OnInit {
 
   ngOnInit(): void {
     this.fetchDashboardStats();
+    this.fetchNotices();
   }
 
   fetchDashboardStats(): void {
@@ -90,8 +102,33 @@ export class DashboardComponent implements OnInit {
           );
         }
       },
-      error: (err) => {
-        console.error('Error fetching dashboard stats:', err);
+      error: (err) => console.error('Error fetching dashboard stats:', err)
+    });
+  }
+
+  fetchNotices(): void {
+    this.dashboardService.getImportantNotices().subscribe({
+      next: (res) => {
+        if (res.success && res.data && res.data.data) {
+          this.notices.set(res.data.data);
+        }
+      },
+      error: (err) => console.error('Error fetching notices:', err)
+    });
+  }
+
+  viewNotice(notice: any): void {
+    Swal.fire({
+      title: notice.title,
+      html: notice.description,
+      width: '800px',
+      showCloseButton: true,
+      showConfirmButton: false,
+      customClass: {
+        container: 'notice-modal-container',
+        popup: 'notice-modal-popup',
+        title: 'notice-modal-title',
+        htmlContainer: 'notice-modal-html'
       }
     });
   }

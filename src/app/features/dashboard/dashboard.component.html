@@ -14,8 +14,9 @@
             </div>
         </div>
 
-        <!-- Notices and Empty Section -->
+        <!-- Notices and Deadlines Section -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Important Notices -->
             <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
                 <div class="p-6 border-b border-gray-50 flex items-center justify-between">
                     <h3 class="text-[18px] font-bold text-[#1B254B]">Important Notices</h3>
@@ -23,14 +24,76 @@
                         View All <span class="material-icons-outlined text-[14px]">arrow_forward</span>
                     </a>
                 </div>
-                <div class="p-12 flex flex-col items-center justify-center text-gray-400">
-                    <span class="material-icons-outlined text-[48px] mb-4 opacity-20">notifications_off</span>
-                    <p class="text-[14px]">No data found</p>
+                <div class="overflow-x-auto min-h-[400px]">
+                    <table class="w-full text-left">
+                        <thead class="bg-[#F9FAFB]">
+                            <tr>
+                                <th class="px-6 py-4 text-[12px] font-bold text-gray-500 uppercase tracking-wider">Title</th>
+                                <th class="px-6 py-4 text-[12px] font-bold text-gray-500 uppercase tracking-wider text-right">View Notice / Date Added</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100">
+                            <tr *ngFor="let notice of notices()" class="hover:bg-[#F9FAFB] transition-colors group">
+                                <td class="px-6 py-4">
+                                    <p class="text-[13px] font-bold text-[#1B254B] truncate max-w-[250px]">{{ notice.title }}</p>
+                                </td>
+                                <td class="px-6 py-4 text-right">
+                                    <div class="flex items-center justify-end gap-4">
+                                        <button (click)="viewNotice(notice)" class="w-8 h-8 rounded-full bg-[#EBF4FF] text-[#005082] flex items-center justify-center hover:bg-[#005082] hover:text-white transition-all">
+                                            <span class="material-icons-outlined text-[18px]">visibility</span>
+                                        </button>
+                                        <p class="text-[12px] text-gray-500 min-w-[80px]">{{ notice.createdAt | date:'MMM dd, yyyy' }}</p>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr *ngIf="notices().length === 0">
+                                <td colspan="2" class="p-12 text-center text-gray-400">
+                                    <span class="material-icons-outlined text-[48px] mb-4 opacity-20 block">notifications_off</span>
+                                    <p class="text-[14px]">No data found</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
-            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden flex flex-col items-center justify-center p-12 text-gray-400">
-                <span class="material-icons-outlined text-[48px] mb-4 opacity-20">cloud_off</span>
-                <p class="text-[14px]">No data found</p>
+
+            <!-- University Deadline -->
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                <div class="p-6 border-b border-gray-50 flex items-center justify-between">
+                    <h3 class="text-[18px] font-bold text-[#1B254B]">University Deadline</h3>
+                    <a href="#" class="text-[12px] font-bold text-[#FF6525] uppercase tracking-wide hover:underline flex items-center gap-1">
+                        View All <span class="material-icons-outlined text-[14px]">arrow_forward</span>
+                    </a>
+                </div>
+                <div class="overflow-x-auto min-h-[400px]">
+                    <table class="w-full text-left">
+                        <thead class="bg-[#F9FAFB]">
+                            <tr>
+                                <th class="px-6 py-4 text-[12px] font-bold text-gray-500 uppercase tracking-wider">University</th>
+                                <th class="px-6 py-4 text-[12px] font-bold text-gray-500 uppercase tracking-wider">Course Type</th>
+                                <th class="px-6 py-4 text-[12px] font-bold text-gray-500 uppercase tracking-wider text-right">Application Deadline</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100">
+                            <tr *ngFor="let item of universityDeadlines()" class="hover:bg-[#F9FAFB] transition-colors group">
+                                <td class="px-6 py-4">
+                                    <p class="text-[13px] font-bold text-[#1B254B]">{{ item.university }}</p>
+                                    <p class="text-[11px] text-gray-500">Intake: {{ item.intake }}</p>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="px-3 py-1 text-[10px] font-bold text-white bg-[#EF4444] rounded-full">
+                                        {{ item.courseType }}
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 text-right">
+                                    <p class="text-[12px] font-bold" [class.text-[#EF4444]]="item.deadline !== '-'">
+                                        {{ item.deadline }}
+                                    </p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
 
