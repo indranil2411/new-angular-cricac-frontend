@@ -1,0 +1,73 @@
+:host {
+    display: block;
+    background-color: #F4F7FE;
+    min-height: 100vh;
+}
+
+/* Custom Scrollbar for the table container */
+.overflow-x-auto::-webkit-scrollbar {
+    height: 6px;
+}
+
+.overflow-x-auto::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.overflow-x-auto::-webkit-scrollbar-thumb {
+    background: #e2e8f0;
+    border-radius: 10px;
+}
+
+.overflow-x-auto::-webkit-scrollbar-thumb:hover {
+    background: #cbd5e0;
+}
+
+/* Table Hover Effects */
+tr.group:hover td {
+    background-color: #f8fafc;
+}
+
+/* Line Clamping for long titles */
+.line-clamp-1 {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Status Badge Animations */
+.animate-pulse {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: .5;
+    }
+}
+
+/* Custom Select Arrow Styling */
+select {
+    background-image: none;
+}
+
+/* Button Shadow & Transitions */
+button {
+    transition: all 0.2s ease-in-out;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+/* Table Cell Spacing Refinement */
+th {
+    white-space: nowrap;
+}
+
+td {
+    vertical-align: top;
+}

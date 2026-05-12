@@ -18,7 +18,7 @@ export class AgentSidebarComponent {
   isOtherOpen = () => this.activeMenu() === 'other';
   isChatOpen = () => this.activeMenu() === 'chat';
 
-  constructor(private router: Router) { }
+  constructor(public router: Router) { }
 
   toggleMenu(menu: string) {
     this.activeMenu.update(current => current === menu ? null : menu);
@@ -29,5 +29,9 @@ export class AgentSidebarComponent {
 
   goToDashboard() {
     this.router.navigate(['/dashboard']);
+  }
+
+  goToApplicationHistory() {
+    this.router.navigate(['/application-history']);
   }
 }

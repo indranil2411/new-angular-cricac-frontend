@@ -1,0 +1,212 @@
+<app-agent-layout>
+    <div class="p-8 space-y-6">
+        <!-- Header & Actions -->
+        <div class="flex items-center justify-between">
+            <h2 class="text-[22px] font-black text-[#1B254B]">Application History</h2>
+            <div class="flex items-center gap-6">
+                <button (click)="refresh()" class="flex items-center gap-2 text-[13px] font-bold text-[#005082] hover:text-[#FF6525] transition-colors uppercase tracking-wide">
+                    <span class="material-icons-outlined text-[18px]">refresh</span>
+                    Refresh
+                </button>
+                <button class="flex items-center gap-2 text-[13px] font-bold text-[#005082] hover:text-[#FF6525] transition-colors uppercase tracking-wide">
+                    <span class="material-icons-outlined text-[18px]">download</span>
+                    Download All Student Data
+                </button>
+                <button class="text-[#005082]">
+                    <span class="material-icons-outlined text-[20px]">tune</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Filters Card -->
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                <!-- Country -->
+                <div class="relative">
+                    <select [(ngModel)]="filters().universityCountry" (change)="applyFilters()" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-[13px] text-gray-700 outline-none focus:border-orange-500 transition-colors appearance-none">
+                        <option value="">All Countries</option>
+                        <option value="99">UK</option>
+                        <option value="153">USA</option>
+                    </select>
+                    <span class="material-icons-outlined absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none text-[18px]">expand_more</span>
+                </div>
+                <!-- CAMS ID -->
+                <input type="text" [(ngModel)]="filters().camsId" (keyup.enter)="applyFilters()" placeholder="Enter cams ID / application ID" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-[13px] text-gray-700 outline-none focus:border-orange-500 transition-colors">
+                <!-- Passport -->
+                <input type="text" [(ngModel)]="filters().passportNo" (keyup.enter)="applyFilters()" placeholder="Passport Number" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-[13px] text-gray-700 outline-none focus:border-orange-500 transition-colors">
+                <!-- Student Name -->
+                <input type="text" [(ngModel)]="filters().studentName" (keyup.enter)="applyFilters()" placeholder="Student Name" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-[13px] text-gray-700 outline-none focus:border-orange-500 transition-colors">
+                <!-- University -->
+                <div class="relative">
+                    <select [(ngModel)]="filters().universityId" (change)="applyFilters()" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-[13px] text-gray-700 outline-none focus:border-orange-500 transition-colors appearance-none">
+                        <option value="">Select University</option>
+                    </select>
+                    <span class="material-icons-outlined absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none text-[18px]">expand_more</span>
+                </div>
+                <!-- Intake -->
+                <div class="relative">
+                    <select [(ngModel)]="filters().courseIntake" (change)="applyFilters()" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-[13px] text-gray-700 outline-none focus:border-orange-500 transition-colors appearance-none">
+                        <option value="">Course Intake</option>
+                    </select>
+                    <span class="material-icons-outlined absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none text-[18px]">expand_more</span>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 lg:w-2/3">
+                <!-- Status -->
+                <div class="relative">
+                    <select [(ngModel)]="filters().status" (change)="applyFilters()" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-[13px] text-gray-700 outline-none focus:border-orange-500 transition-colors appearance-none">
+                        <option value="">Application Status</option>
+                    </select>
+                    <span class="material-icons-outlined absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none text-[18px]">expand_more</span>
+                </div>
+                <!-- Counsellor -->
+                <div class="relative">
+                    <select [(ngModel)]="filters().counsellor" (change)="applyFilters()" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-[13px] text-gray-700 outline-none focus:border-orange-500 transition-colors appearance-none">
+                        <option value="">Counsellor Name</option>
+                    </select>
+                    <span class="material-icons-outlined absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none text-[18px]">expand_more</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Applications Table -->
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead class="bg-[#F9FAFB] border-b border-gray-50">
+                        <tr>
+                            <th class="px-6 py-5 text-[12px] font-bold text-gray-500 uppercase tracking-wider">CAMS ID</th>
+                            <th class="px-6 py-5 text-[12px] font-bold text-gray-500 uppercase tracking-wider">Student Details</th>
+                            <th class="px-6 py-5 text-[12px] font-bold text-gray-500 uppercase tracking-wider">University Name</th>
+                            <th class="px-6 py-5 text-[12px] font-bold text-gray-500 uppercase tracking-wider">Course Name</th>
+                            <th class="px-6 py-5 text-[12px] font-bold text-gray-500 uppercase tracking-wider">Application Status</th>
+                            <th class="px-6 py-5 text-[12px] font-bold text-gray-500 uppercase tracking-wider">Date</th>
+                            <th class="px-6 py-5 text-[12px] font-bold text-gray-500 uppercase tracking-wider text-center">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-50">
+                        @if (isLoading()) {
+                            <tr>
+                                <td colspan="7" class="px-6 py-20 text-center">
+                                    <div class="flex flex-col items-center justify-center space-y-4">
+                                        <div class="w-12 h-12 border-4 border-orange-500/20 border-t-orange-500 rounded-full animate-spin"></div>
+                                        <p class="text-sm font-medium text-gray-500 animate-pulse uppercase tracking-widest">Syncing Applications...</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        } @else if (applications().length > 0) {
+                            @for (app of applications(); track app.id) {
+                                <tr class="hover:bg-slate-50/80 transition-colors group">
+                                    <td class="px-6 py-6">
+                                        <span class="text-[13px] font-bold text-[#005082]">{{ app.id }}</span>
+                                    </td>
+                                    <td class="px-6 py-6">
+                                        <div class="space-y-1">
+                                            <p class="text-[13px] font-black text-[#1B254B]">{{ app.studentPersonalDetailsRef?.firstName }} {{ app.studentPersonalDetailsRef?.lastName }}</p>
+                                            <p class="text-[11px] font-bold text-gray-400 uppercase tracking-wider">Passport No: {{ app.studentPersonalDetailsRef?.passPortNo || 'N/A' }}</p>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-6">
+                                        <div class="space-y-2">
+                                            <p class="text-[13px] font-black text-[#1B254B]">{{ app.coursesEnrolementRef?.universityName }}</p>
+                                            <div class="space-y-0.5">
+                                                <p class="text-[10px] font-bold text-gray-400 uppercase">URM Details:</p>
+                                                @for (urm of app.URMDetails; track urm.id) {
+                                                    <p class="text-[11px] font-bold text-[#005082]">{{ urm.userDetails?.firstName }} {{ urm.userDetails?.lastName }}</p>
+                                                    <p class="text-[10px] font-medium text-gray-500">{{ urm.userContactDetails?.mobileNo }}</p>
+                                                }
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-6">
+                                        <div class="space-y-1">
+                                            <p class="text-[13px] font-black text-[#1B254B]">{{ app.coursesEnrolementRef?.courseName }}</p>
+                                            <p class="text-[11px] font-medium text-gray-500">Intake: <span class="font-bold text-[#FF6525]">{{ app.coursesEnrolementRef?.courseOptions?.[0]?.options?.name || 'N/A' }}</span></p>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-6">
+                                        <div class="space-y-2">
+                                            <div class="space-y-1">
+                                                <p class="text-[10px] font-bold text-gray-400 uppercase">Primary Status:</p>
+                                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 text-blue-700">
+                                                    {{ app.currentStatus?.primaryStatus || 'N/A' }}
+                                                </span>
+                                            </div>
+                                            @if (app.currentStatus?.secondaryStatus) {
+                                                <div class="space-y-1">
+                                                    <p class="text-[10px] font-bold text-gray-400 uppercase">Secondary Status:</p>
+                                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-gray-50 text-gray-600">
+                                                        {{ app.currentStatus?.secondaryStatus }}
+                                                    </span>
+                                                </div>
+                                            }
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-6">
+                                        <div class="space-y-3">
+                                            <div>
+                                                <p class="text-[10px] font-bold text-gray-400 uppercase">Added:</p>
+                                                <p class="text-[11px] font-bold text-[#1B254B]">{{ app.createdAt | date:'dd/MM/yyyy' }}</p>
+                                                <p class="text-[10px] font-medium text-gray-500">{{ app.createdAt | date:'h:mm a' }}</p>
+                                            </div>
+                                            <div>
+                                                <p class="text-[10px] font-bold text-gray-400 uppercase">Modified:</p>
+                                                <p class="text-[11px] font-bold text-[#1B254B]">{{ app.updatedAt | date:'dd/MM/yyyy' }}</p>
+                                                <p class="text-[10px] font-medium text-gray-500">{{ app.updatedAt | date:'h:mm a' }}</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-6">
+                                        <div class="flex flex-col items-center gap-3">
+                                            <button class="w-9 h-9 rounded-full bg-[#EBF4FF] text-[#005082] flex items-center justify-center hover:bg-[#005082] hover:text-white transition-all transform hover:scale-110 active:scale-95 shadow-sm">
+                                                <span class="material-icons-outlined text-[18px]">visibility</span>
+                                            </button>
+                                            <button class="w-9 h-9 rounded-full bg-[#FFF5F1] text-[#FF6525] flex items-center justify-center hover:bg-[#FF6525] hover:text-white transition-all transform hover:scale-110 active:scale-95 shadow-sm">
+                                                <span class="material-icons-outlined text-[18px]">swap_horiz</span>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        } @else {
+                            <tr>
+                                <td colspan="7" class="px-6 py-20 text-center text-gray-400">
+                                    <span class="material-icons-outlined text-[48px] mb-4 opacity-20 block">folder_off</span>
+                                    <p class="text-sm font-medium">No applications found matching your criteria.</p>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination Footer -->
+            <div class="px-6 py-4 bg-[#F9FAFB] border-t border-gray-50 flex items-center justify-between">
+                <p class="text-[13px] font-bold text-gray-500">
+                    Showing <span class="text-[#1B254B]">{{ (currentPage() - 1) * pageSize() + 1 }}</span> to 
+                    <span class="text-[#1B254B]">{{ Math.min(currentPage() * pageSize(), totalCount()) }}</span> of 
+                    <span class="text-[#1B254B]">{{ totalCount() }}</span> results
+                </p>
+                <div class="flex items-center gap-2">
+                    <button (click)="onPageChange(currentPage() - 1)" [disabled]="currentPage() === 1" class="w-9 h-9 rounded-lg border border-gray-200 bg-white flex items-center justify-center text-gray-400 hover:border-orange-500 hover:text-orange-500 disabled:opacity-50 disabled:pointer-events-none transition-all">
+                        <span class="material-icons-outlined text-[20px]">chevron_left</span>
+                    </button>
+                    
+                    @for (page of visiblePages; track page) {
+                        <button (click)="onPageChange(page)" 
+                                [class.bg-orange-500]="currentPage() === page"
+                                [class.text-white]="currentPage() === page"
+                                [class.border-orange-500]="currentPage() === page"
+                                class="w-9 h-9 rounded-lg border border-gray-200 bg-white flex items-center justify-center text-[13px] font-bold text-gray-600 hover:border-orange-500 hover:text-orange-500 transition-all">
+                            {{ page }}
+                        </button>
+                    }
+
+                    <button (click)="onPageChange(currentPage() + 1)" [disabled]="currentPage() === totalPages" class="w-9 h-9 rounded-lg border border-gray-200 bg-white flex items-center justify-center text-gray-400 hover:border-orange-500 hover:text-orange-500 disabled:opacity-50 disabled:pointer-events-none transition-all">
+                        <span class="material-icons-outlined text-[20px]">chevron_right</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</app-agent-layout>

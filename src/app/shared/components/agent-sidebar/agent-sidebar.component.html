@@ -17,10 +17,13 @@
         </div>
 
         <!-- Application History -->
-        <div
-            class="flex items-center gap-3 px-4 py-3 text-[14px] font-medium text-[#64748B] hover:bg-gray-50 hover:text-[#005082] rounded-lg cursor-pointer transition-all">
-            <span class="material-icons-outlined text-[20px]">description</span>
-            Application History
+        <div (click)="goToApplicationHistory()"
+            [class.bg-[#FFF5F1]]="router.url === '/application-history'"
+            [class.text-[#FF6525]]="router.url === '/application-history'"
+            class="flex items-center gap-3 px-4 py-3 text-[14px] font-medium text-[#64748B] hover:bg-gray-50 hover:text-[#005082] rounded-lg cursor-pointer transition-all relative group">
+            <div *ngIf="router.url === '/application-history'" class="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 bg-[#FF6525] rounded-r-full"></div>
+            <span class="material-icons-outlined text-[20px]" [class.text-[#FF6525]]="router.url === '/application-history'">description</span>
+            <span [class.font-bold]="router.url === '/application-history'">Application History</span>
         </div>
 
         <!-- Dropdowns Section -->
