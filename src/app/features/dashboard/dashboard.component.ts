@@ -121,7 +121,7 @@ export class DashboardComponent implements OnInit {
     Swal.fire({
       title: notice.title,
       html: notice.description,
-      width: '800px',
+      width: '80%',
       showCloseButton: true,
       showConfirmButton: false,
       customClass: {

@@ -39,9 +39,9 @@
                                 </td>
                                 <td class="px-6 py-4 text-right">
                                     <div class="flex items-center justify-end gap-4">
-                                        <button (click)="viewNotice(notice)" class="w-8 h-8 rounded-full bg-[#EBF4FF] text-[#005082] flex items-center justify-center hover:bg-[#005082] hover:text-white transition-all">
+                                        <div (click)="viewNotice(notice)" class="w-8 h-8 rounded-full bg-[#EBF4FF] text-[#005082] flex items-center justify-center hover:bg-[#005082] hover:text-white transition-all cursor-pointer">
                                             <span class="material-icons-outlined text-[18px]">visibility</span>
-                                        </button>
+                                        </div>
                                         <p class="text-[12px] text-gray-500 min-w-[80px]">{{ notice.createdAt | date:'MMM dd, yyyy' }}</p>
                                     </div>
                                 </td>
@@ -145,9 +145,9 @@
                                 <p class="text-[11px] text-gray-500">{{ app.time }}</p>
                             </td>
                             <td class="px-6 py-6">
-                                <button class="p-2 text-gray-400 hover:text-[#005082] hover:bg-[#EBF4FF] rounded-lg transition-all">
-                                    <span class="material-icons-outlined text-[20px]">visibility</span>
-                                </button>
+                                <div class="w-8 h-8 rounded-full bg-[#EBF4FF] text-[#005082] flex items-center justify-center hover:bg-[#005082] hover:text-white transition-all cursor-pointer">
+                                    <span class="material-icons-outlined text-[18px]">visibility</span>
+                                </div>
                             </td>
                         </tr>
                     </tbody>

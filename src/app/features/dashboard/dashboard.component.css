@@ -19,7 +19,7 @@
 }
 
 ::ng-deep .notice-modal-title {
-    font-size: 1.25rem !important;
+    font-size: 1.5rem !important;
     font-weight: 700 !important;
     color: #1B254B !important;
     text-align: left !important;
@@ -31,6 +31,9 @@
     text-align: left !important;
     font-size: 0.95rem !important;
     color: #4A5568 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
 }
 
 ::ng-deep .notice-modal-html img {
