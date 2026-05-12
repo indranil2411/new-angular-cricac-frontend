@@ -6,6 +6,7 @@ import { LocalStorageService } from '../../core/services/localStorage/localStora
 import { NavigationService } from '../../core/services/navigation/navigation.service';
 import { CookieService } from '../../core/services/cookie/cookie.service';
 import { environment } from '../../../environments/environment';
+import { NotificationService } from '../../core/services/notification/notification.service';
 
 @Component({
   selector: 'app-login-component',
@@ -29,14 +30,15 @@ export class LoginComponent {
     private authService: AuthenticationService,
     private localStorageService: LocalStorageService,
     private navigationService: NavigationService,
-    private cookieService: CookieService
+    private cookieService: CookieService,
+    private notificationService: NotificationService
   ) {
     this.loginForm = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required, Validators.minLength(6)]],
       rememberMe: [true],
-      trustedDevice: [false],
-      isCheckedTandC: [false]
+      trustedDevice: [true],
+      isCheckedTandC: [true]
     });
 
     this.generateCaptcha();
@@ -73,8 +75,9 @@ export class LoginComponent {
   checkCaptcha() {
     if (this.enteredCaptcha().toLowerCase() === this.captchaValue().toLowerCase()) {
       this.captchaVerified.set(true);
+      this.notificationService.toast('Captcha Verified', 'success');
     } else {
-      alert('Invalid Captcha. Please try again.');
+      this.notificationService.error('Invalid Captcha', 'Please try again.');
       this.generateCaptcha();
       this.enteredCaptcha.set('');
     }
@@ -85,10 +88,13 @@ export class LoginComponent {
   }
 
   async onSubmit() {
-    if (this.loginForm.invalid) return;
+    if (this.loginForm.invalid) {
+      this.notificationService.warning('Required Fields', 'Please fill in all mandatory fields.');
+      return;
+    }
 
     if (this.showCaptcha() && !this.captchaVerified()) {
-      alert('Please verify the Captcha first.');
+      this.notificationService.warning('Verify Captcha', 'Please verify the Captcha first.');
       return;
     }
 
@@ -101,7 +107,7 @@ export class LoginComponent {
       password: formValues.password,
       security: formValues.rememberMe,
       tenantId: this.tenantId,
-      currentVersion: '1.0.0', // Environment version
+      currentVersion: '1.0.0',
       isRemembered: formValues.rememberMe,
       trustDevice: formValues.trustedDevice,
       deviceToken: deviceToken,
@@ -116,40 +122,50 @@ export class LoginComponent {
           this.loading.set(false);
           this.showCaptcha.set(true);
           this.captchaVerified.set(false);
+          this.notificationService.info('Verification Required', 'Please complete the Captcha for security.');
           return;
         }
 
         if (res?.statusCode === 200 && res?.data?.token) {
           const details = res.data;
           this.cookieService.setCookie('ref_token', details.refreshToken, payload.isRemembered ? 30 : 1);
+          // Store the initial token first as fallback
+          this.localStorageService.setKey('access_token', details.token);
           this.finalizeLogin(details);
         } else {
           this.loading.set(false);
-          alert(res?.data || 'Login failed.');
+          this.notificationService.error('Login Failed', res?.message || 'Invalid credentials.');
         }
       },
       error: (err: any) => {
         this.loading.set(false);
-        alert(err.error?.message || 'Something went wrong during login.');
+        this.notificationService.error('Error', err.error?.message || 'Something went wrong during login.');
       }
     });
   }
 
   private finalizeLogin(details: any) {
-    this.authService.getAccessToken(this.cookieService.getCookie('ref_token') || '').subscribe({
+    const refreshToken = this.cookieService.getCookie('ref_token');
+    if (!refreshToken) {
+      // Fallback if cookie isn't set yet or supported
+      this.postLoginActions(details);
+      return;
+    }
+
+    this.authService.getAccessToken(refreshToken).subscribe({
       next: (res: any) => {
         if (res.statusCode === 200) {
           const token = res?.data?.accessToken;
           this.localStorageService.setKey('access_token', token);
           this.postLoginActions(details);
         } else {
-          this.loading.set(false);
-          alert('Failed to obtain access token.');
+          // If refresh fails, we still have the initial token from loginV2
+          this.postLoginActions(details);
         }
       },
       error: () => {
-        this.loading.set(false);
-        alert('Authentication failed.');
+        // If refresh fails, we still have the initial token from loginV2
+        this.postLoginActions(details);
       }
     });
   }
@@ -158,10 +174,12 @@ export class LoginComponent {
     this.localStorageService.setUser(details);
     this.localStorageService.setKey('loginTime', JSON.stringify({ time: new Date().getTime() }));
     
-    // In production, we use window.location.replace to ensure a clean state
-    // For this experimental project, we'll use the navigation service
-    this.navigationService.routeToPath('/dashboard');
-    this.loading.set(false);
+    this.notificationService.success('Welcome back!', `Signed in as ${details.firstName} ${details.lastName}`);
+    
+    setTimeout(() => {
+      this.navigationService.routeToPath('/dashboard');
+      this.loading.set(false);
+    }, 1500);
   }
 
   private getOrCreateDeviceToken(): string {
