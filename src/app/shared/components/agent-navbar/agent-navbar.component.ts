@@ -37,6 +37,11 @@ export class AgentNavbarComponent {
     if (this.isHelpOpen()) this.isProfileOpen.set(false);
   }
 
+  goToProfile() {
+    this.isProfileOpen.set(false);
+    this.router.navigate(['/profile']);
+  }
+
   logout() {
     this.localStorageService.clearAll();
     this.router.navigate(['/']);

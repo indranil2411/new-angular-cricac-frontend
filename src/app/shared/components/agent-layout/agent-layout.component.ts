@@ -9,15 +9,21 @@ import { SidebarService } from '../../../core/services/sidebar/sidebar.service';
   standalone: true,
   imports: [CommonModule, AgentSidebarComponent, AgentNavbarComponent],
   template: `
-    <div class="flex h-screen bg-[#F8FAFC] overflow-hidden font-['Inter']">
-      <!-- Sidebar with transition -->
-      <div 
-        [class.w-64]="!sidebarService.isCollapsed()" 
-        [class.w-0]="sidebarService.isCollapsed()"
-        class="h-full transition-all duration-300 ease-in-out overflow-hidden border-r border-gray-200 bg-white">
-        <app-agent-sidebar class="w-64 block h-full"></app-agent-sidebar>
+    <div class="flex h-screen bg-[#F8FAFC] overflow-hidden font-['Inter'] relative">
+      <!-- Mobile Backdrop Overlay -->
+      <div *ngIf="!sidebarService.isCollapsed()" 
+           (click)="sidebarService.toggle()"
+           class="fixed inset-0 bg-black/50 z-40 md:hidden transition-opacity animate-fadeIn">
       </div>
 
+      <!-- Sidebar Container -->
+      <div 
+        [class]="sidebarService.isCollapsed() ? '-translate-x-full md:w-0' : 'translate-x-0 md:w-64'"
+        class="fixed md:relative h-full z-50 transition-all duration-300 ease-in-out border-r border-gray-200 bg-white transform md:translate-x-0 shadow-xl md:shadow-none">
+        <app-agent-sidebar class="w-[280px] md:w-64 block h-full"></app-agent-sidebar>
+      </div>
+
+      <!-- Content Container -->
       <div class="flex-grow flex flex-col min-w-0">
         <app-agent-navbar></app-agent-navbar>
         <main class="flex-grow overflow-y-auto bg-[#F4F7FE]">

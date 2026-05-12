@@ -1,7 +1,8 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { LocalStorageService } from '../../core/services/localStorage/localStorage.service';
 import { AgentLayoutComponent } from '../../shared/components/agent-layout/agent-layout.component';
+import { DashboardService } from '../../core/services/dashboard.service';
 
 @Component({
   selector: 'app-dashboard',
@@ -10,15 +11,15 @@ import { AgentLayoutComponent } from '../../shared/components/agent-layout/agent
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.css'
 })
-export class DashboardComponent {
+export class DashboardComponent implements OnInit {
   user = signal<any>(null);
   
-  stats = [
-    { label: 'Total Applications', count: 711, icon: 'apps', color: '#6366F1', bgColor: '#EEF2FF' },
-    { label: 'Applications Processed', count: 8, icon: 'check_circle', color: '#F59E0B', bgColor: '#FFFBEB' },
-    { label: 'With CAS Team', count: 1, icon: 'wb_sunny', color: '#F59E0B', bgColor: '#FFFBEB' },
-    { label: 'Case Closed (Inc. Not Processed)', count: 658, icon: 'lock', color: '#EF4444', bgColor: '#FEF2F2' }
-  ];
+  stats = signal<any[]>([
+    { key: 'totalApplication', label: 'Total Applications', count: 0, icon: 'apps', color: '#6366F1', bgColor: '#EEF2FF' },
+    { key: 'totalApplicationProcess', label: 'Applications Processed', count: 0, icon: 'check_circle', color: '#F59E0B', bgColor: '#FFFBEB' },
+    { key: 'totalcasTeam', label: 'With CAS Team', count: 0, icon: 'wb_sunny', color: '#F59E0B', bgColor: '#FFFBEB' },
+    { key: 'totalFake', label: 'Case Closed (Inc. Not Processed)', count: 0, icon: 'lock', color: '#EF4444', bgColor: '#FEF2F2' }
+  ]);
 
   latestApplications = [
     {
@@ -65,7 +66,33 @@ export class DashboardComponent {
     }
   ];
 
-  constructor(private localStorageService: LocalStorageService) {
+  constructor(
+    private localStorageService: LocalStorageService,
+    private dashboardService: DashboardService
+  ) {
     this.user.set(this.localStorageService.getUser());
+  }
+
+  ngOnInit(): void {
+    this.fetchDashboardStats();
+  }
+
+  fetchDashboardStats(): void {
+    this.dashboardService.getAgentDashboardStats().subscribe({
+      next: (res) => {
+        if (res.success && res.data) {
+          const apiData = res.data;
+          this.stats.update(currentStats => 
+            currentStats.map(stat => ({
+              ...stat,
+              count: apiData[stat.key] || 0
+            }))
+          );
+        }
+      },
+      error: (err) => {
+        console.error('Error fetching dashboard stats:', err);
+      }
+    });
   }
 }

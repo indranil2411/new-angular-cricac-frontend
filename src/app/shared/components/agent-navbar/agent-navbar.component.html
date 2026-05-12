@@ -101,7 +101,7 @@
                 <!-- Dropdown Menu -->
                 <div *ngIf="isProfileOpen()"
                     class="absolute right-0 mt-2 w-56 bg-white rounded-xl shadow-2xl border border-gray-100 py-2 z-50 animate-fadeIn">
-                    <div
+                    <div (click)="goToProfile()"
                         class="flex items-center gap-3 px-4 py-2.5 hover:bg-gray-50 cursor-pointer transition-colors group">
                         <span
                             class="material-icons-outlined text-[20px] text-gray-400 group-hover:text-[#005082]">person</span>
