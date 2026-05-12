@@ -11,6 +11,11 @@ export default defineConfig(({ mode }) => ({
   },
   resolve: {
     mainFields: ['module'],
+    alias: {
+      'src/environments/environment': mode === 'production' 
+        ? '/src/environments/environment.prod.ts' 
+        : '/src/environments/environment.ts',
+    },
   },
   plugins: [
     analog(),
