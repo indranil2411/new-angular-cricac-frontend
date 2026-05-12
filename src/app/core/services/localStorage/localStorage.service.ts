@@ -27,32 +27,49 @@ export class LocalStorageService {
     checkFlagUpdate$ = this.checkFlagUpdate.asObservable();
 
     setKey(key: string, value: string): void {
-        localStorage.setItem(key, value);
+        if (typeof localStorage !== 'undefined') {
+            localStorage.setItem(key, value);
+        }
     }
 
     getKey(key: string): string | null {
-        return localStorage.getItem(key);
+        if (typeof localStorage !== 'undefined') {
+            return localStorage.getItem(key);
+        }
+        return null;
     }
 
     setUser(token: string): void {
-        localStorage.setItem(this.user_details, JSON.stringify(token));
+        if (typeof localStorage !== 'undefined') {
+            localStorage.setItem(this.user_details, JSON.stringify(token));
+        }
     }
 
     getUser(): string | any {
-        const user = localStorage.getItem(this.user_details);
-        return user ? JSON.parse(user) : null;
+        if (typeof localStorage !== 'undefined') {
+            const user = localStorage.getItem(this.user_details);
+            return user ? JSON.parse(user) : null;
+        }
+        return null;
     }
 
     setRefreshKey(token: string): void {
-        localStorage.setItem(this.refreshKey, token);
+        if (typeof localStorage !== 'undefined') {
+            localStorage.setItem(this.refreshKey, token);
+        }
     }
 
     getRefreshKey(): string | null {
-        return localStorage.getItem(this.refreshKey);
+        if (typeof localStorage !== 'undefined') {
+            return localStorage.getItem(this.refreshKey);
+        }
+        return null;
     }
 
     removeKey(key: string): void {
-        localStorage.removeItem(key);
+        if (typeof localStorage !== 'undefined') {
+            localStorage.removeItem(key);
+        }
     }
 
     clearAll(): void {
@@ -76,12 +93,17 @@ export class LocalStorageService {
     }
 
     setUniversityCountry(value: any): any {
-        localStorage.setItem(this.university_country, JSON.stringify(value));
+        if (typeof localStorage !== 'undefined') {
+            localStorage.setItem(this.university_country, JSON.stringify(value));
+        }
     }
 
     getUniversityCountry(): any {
-        const val = localStorage.getItem(this.university_country);
-        return val ? JSON.parse(val) : null;
+        if (typeof localStorage !== 'undefined') {
+            const val = localStorage.getItem(this.university_country);
+            return val ? JSON.parse(val) : null;
+        }
+        return null;
     }
 
     setAllCountries(value: any): any {
