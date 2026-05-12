@@ -23,6 +23,8 @@ export class DashboardComponent implements OnInit {
   ]);
 
   notices = signal<any[]>([]);
+  isLoadingStats = signal(true);
+  isLoadingNotices = signal(true);
   universityDeadlines = signal<any[]>([
     { university: 'Anglia Ruskin University', intake: 'January/February 2026', courseType: 'Postgraduate', deadline: '-' },
     { university: 'Anglia Ruskin University', intake: 'May/June 2026', courseType: 'Postgraduate', deadline: '10/04/2026' },
@@ -90,6 +92,7 @@ export class DashboardComponent implements OnInit {
   }
 
   fetchDashboardStats(): void {
+    this.isLoadingStats.set(true);
     this.dashboardService.getAgentDashboardStats().subscribe({
       next: (res) => {
         if (res.success && res.data) {
@@ -101,19 +104,28 @@ export class DashboardComponent implements OnInit {
             }))
           );
         }
+        this.isLoadingStats.set(false);
       },
-      error: (err) => console.error('Error fetching dashboard stats:', err)
+      error: (err) => {
+        console.error('Error fetching dashboard stats:', err);
+        this.isLoadingStats.set(false);
+      }
     });
   }
 
   fetchNotices(): void {
+    this.isLoadingNotices.set(true);
     this.dashboardService.getImportantNotices().subscribe({
       next: (res) => {
         if (res.success && res.data && res.data.data) {
           this.notices.set(res.data.data);
         }
+        this.isLoadingNotices.set(false);
       },
-      error: (err) => console.error('Error fetching notices:', err)
+      error: (err) => {
+        console.error('Error fetching notices:', err);
+        this.isLoadingNotices.set(false);
+      }
     });
   }
 

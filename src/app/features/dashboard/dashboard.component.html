@@ -3,13 +3,19 @@
     <div class="p-8 space-y-8">
         <!-- Stats Grid -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div *ngFor="let stat of stats()" class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow flex items-center gap-5 group">
-                <div [style.backgroundColor]="stat.bgColor" class="w-14 h-14 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform">
+            <div *ngFor="let stat of stats()"
+                class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow flex items-center gap-5 group">
+                <div [style.backgroundColor]="stat.bgColor"
+                    class="w-14 h-14 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform">
                     <span class="material-icons-outlined text-[28px]" [style.color]="stat.color">{{ stat.icon }}</span>
                 </div>
                 <div>
                     <p class="text-[13px] font-medium text-gray-500 mb-1">{{ stat.label }}</p>
+                    @if (isLoadingStats()) {
+                    <div class="h-8 w-16 bg-gray-200 animate-pulse rounded mt-1"></div>
+                    } @else {
                     <h3 class="text-[28px] font-black text-[#1B254B]">{{ stat.count }}</h3>
+                    }
                 </div>
             </div>
         </div>
@@ -20,38 +26,72 @@
             <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
                 <div class="p-6 border-b border-gray-50 flex items-center justify-between">
                     <h3 class="text-[18px] font-bold text-[#1B254B]">Important Notices</h3>
-                    <a href="#" class="text-[12px] font-bold text-[#FF6525] uppercase tracking-wide hover:underline flex items-center gap-1">
+                    <a href="#"
+                        class="text-[12px] font-bold text-[#FF6525] uppercase tracking-wide hover:underline flex items-center gap-1">
                         View All <span class="material-icons-outlined text-[14px]">arrow_forward</span>
                     </a>
                 </div>
                 <div class="overflow-x-auto min-h-[400px]">
-                    <table class="w-full text-left">
+                    <table class="w-full text-left border-collapse">
                         <thead class="bg-[#F9FAFB]">
                             <tr>
-                                <th class="px-6 py-4 text-[12px] font-bold text-gray-500 uppercase tracking-wider">Title</th>
-                                <th class="px-6 py-4 text-[12px] font-bold text-gray-500 uppercase tracking-wider text-right">View Notice / Date Added</th>
+                                <th class="px-6 py-4 text-[12px] font-bold text-gray-500 uppercase tracking-wider">Title
+                                </th>
+                                <th
+                                    class="px-6 py-4 text-[12px] font-bold text-gray-500 uppercase tracking-wider text-right">
+                                    Date Added</th>
+                                <th
+                                    class="px-6 py-4 text-[12px] font-bold text-gray-500 uppercase tracking-wider text-center">
+                                    Action</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-gray-100">
-                            <tr *ngFor="let notice of notices()" class="hover:bg-[#F9FAFB] transition-colors group">
-                                <td class="px-6 py-4">
-                                    <p class="text-[13px] font-bold text-[#1B254B] truncate max-w-[250px]">{{ notice.title }}</p>
-                                </td>
-                                <td class="px-6 py-4 text-right">
-                                    <div class="flex items-center justify-end gap-4">
-                                        <div (click)="viewNotice(notice)" class="w-8 h-8 rounded-full bg-[#EBF4FF] text-[#005082] flex items-center justify-center hover:bg-[#005082] hover:text-white transition-all cursor-pointer">
-                                            <span class="material-icons-outlined text-[18px]">visibility</span>
+                            @if (isLoadingNotices()) {
+                            <tr>
+                                <td colspan="3" class="px-6 py-10 text-center">
+                                    <div class="flex flex-col items-center justify-center space-y-3">
+                                        <div
+                                            class="w-10 h-10 border-4 border-orange-500/20 border-t-orange-500 rounded-full animate-spin">
                                         </div>
-                                        <p class="text-[12px] text-gray-500 min-w-[80px]">{{ notice.createdAt | date:'MMM dd, yyyy' }}</p>
+                                        <p class="text-sm font-medium text-gray-500 animate-pulse">Syncing notices...
+                                        </p>
                                     </div>
                                 </td>
                             </tr>
-                            <tr *ngIf="notices().length === 0">
-                                <td colspan="2" class="p-12 text-center text-gray-400">
-                                    <span class="material-icons-outlined text-[48px] mb-4 opacity-20 block">notifications_off</span>
-                                    <p class="text-[14px]">No data found</p>
+                            } @else if (notices().length > 0) {
+                            @for (notice of notices(); track notice._id) {
+                            <tr class="hover:bg-slate-50/80 transition-colors group">
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-2 h-2 rounded-full bg-orange-500"></div>
+                                        <span
+                                            class="text-[13px] font-bold text-slate-700 group-hover:text-orange-600 transition-colors line-clamp-1">
+                                            {{ notice.title }}
+                                        </span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-right">
+                                    <span class="text-[12px] font-bold text-slate-400">
+                                        {{ notice.createdAt | date:'MMM dd, yyyy' }}
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex justify-center">
+                                        <div (click)="viewNotice(notice)"
+                                            class="w-8 h-8 rounded-full bg-[#EBF4FF] text-[#005082] flex items-center justify-center hover:bg-[#005082] hover:text-white transition-all transform hover:scale-110 active:scale-95 shadow-sm cursor-pointer">
+                                            <span class="material-icons-outlined text-[18px]">visibility</span>
+                                        </div>
+                                    </div>
                                 </td>
                             </tr>
+                            }
+                            } @else {
+                            <tr>
+                                <td colspan="3" class="px-6 py-10 text-center text-slate-400 font-medium">
+                                    No notices found at the moment.
+                                </td>
+                            </tr>
+                            }
                         </tbody>
                     </table>
                 </div>
@@ -61,7 +101,8 @@
             <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
                 <div class="p-6 border-b border-gray-50 flex items-center justify-between">
                     <h3 class="text-[18px] font-bold text-[#1B254B]">University Deadline</h3>
-                    <a href="#" class="text-[12px] font-bold text-[#FF6525] uppercase tracking-wide hover:underline flex items-center gap-1">
+                    <a href="#"
+                        class="text-[12px] font-bold text-[#FF6525] uppercase tracking-wide hover:underline flex items-center gap-1">
                         View All <span class="material-icons-outlined text-[14px]">arrow_forward</span>
                     </a>
                 </div>
@@ -69,13 +110,18 @@
                     <table class="w-full text-left">
                         <thead class="bg-[#F9FAFB]">
                             <tr>
-                                <th class="px-6 py-4 text-[12px] font-bold text-gray-500 uppercase tracking-wider">University</th>
-                                <th class="px-6 py-4 text-[12px] font-bold text-gray-500 uppercase tracking-wider">Course Type</th>
-                                <th class="px-6 py-4 text-[12px] font-bold text-gray-500 uppercase tracking-wider text-right">Application Deadline</th>
+                                <th class="px-6 py-4 text-[12px] font-bold text-gray-500 uppercase tracking-wider">
+                                    University</th>
+                                <th class="px-6 py-4 text-[12px] font-bold text-gray-500 uppercase tracking-wider">
+                                    Course Type</th>
+                                <th
+                                    class="px-6 py-4 text-[12px] font-bold text-gray-500 uppercase tracking-wider text-right">
+                                    Application Deadline</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-gray-100">
-                            <tr *ngFor="let item of universityDeadlines()" class="hover:bg-[#F9FAFB] transition-colors group">
+                            <tr *ngFor="let item of universityDeadlines()"
+                                class="hover:bg-[#F9FAFB] transition-colors group">
                                 <td class="px-6 py-4">
                                     <p class="text-[13px] font-bold text-[#1B254B]">{{ item.university }}</p>
                                     <p class="text-[11px] text-gray-500">Intake: {{ item.intake }}</p>
@@ -101,7 +147,8 @@
         <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
             <div class="p-6 border-b border-gray-50 flex items-center justify-between">
                 <h3 class="text-[18px] font-bold text-[#1B254B]">Latest Applications</h3>
-                <a href="#" class="text-[12px] font-bold text-[#FF6525] uppercase tracking-wide hover:underline flex items-center gap-1">
+                <a href="#"
+                    class="text-[12px] font-bold text-[#FF6525] uppercase tracking-wide hover:underline flex items-center gap-1">
                     View All <span class="material-icons-outlined text-[14px]">arrow_forward</span>
                 </a>
             </div>
@@ -109,19 +156,26 @@
                 <table class="w-full text-left">
                     <thead class="bg-[#F9FAFB]">
                         <tr>
-                            <th class="px-6 py-4 text-[12px] font-bold text-gray-500 uppercase tracking-wider">CAMS ID</th>
-                            <th class="px-6 py-4 text-[12px] font-bold text-gray-500 uppercase tracking-wider">Student Details</th>
-                            <th class="px-6 py-4 text-[12px] font-bold text-gray-500 uppercase tracking-wider">University Name</th>
-                            <th class="px-6 py-4 text-[12px] font-bold text-gray-500 uppercase tracking-wider">Course Name</th>
-                            <th class="px-6 py-4 text-[12px] font-bold text-gray-500 uppercase tracking-wider">Application Status</th>
+                            <th class="px-6 py-4 text-[12px] font-bold text-gray-500 uppercase tracking-wider">CAMS ID
+                            </th>
+                            <th class="px-6 py-4 text-[12px] font-bold text-gray-500 uppercase tracking-wider">Student
+                                Details</th>
+                            <th class="px-6 py-4 text-[12px] font-bold text-gray-500 uppercase tracking-wider">
+                                University Name</th>
+                            <th class="px-6 py-4 text-[12px] font-bold text-gray-500 uppercase tracking-wider">Course
+                                Name</th>
+                            <th class="px-6 py-4 text-[12px] font-bold text-gray-500 uppercase tracking-wider">
+                                Application Status</th>
                             <th class="px-6 py-4 text-[12px] font-bold text-gray-500 uppercase tracking-wider">Date</th>
-                            <th class="px-6 py-4 text-[12px] font-bold text-gray-500 uppercase tracking-wider">Action</th>
+                            <th class="px-6 py-4 text-[12px] font-bold text-gray-500 uppercase tracking-wider">Action
+                            </th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-gray-100">
                         <tr *ngFor="let app of latestApplications" class="hover:bg-[#F9FAFB] transition-colors group">
                             <td class="px-6 py-6">
-                                <a href="#" class="text-[#005082] font-bold text-[13px] hover:underline">{{ app.camsId }}</a>
+                                <a href="#" class="text-[#005082] font-bold text-[13px] hover:underline">{{ app.camsId
+                                    }}</a>
                             </td>
                             <td class="px-6 py-6">
                                 <p class="text-[13px] font-bold text-[#1B254B]">{{ app.student }}</p>
@@ -137,15 +191,18 @@
                                 <p class="text-[11px] text-gray-500">Intake: {{ app.intake }}</p>
                             </td>
                             <td class="px-6 py-6">
-                                <p class="text-[12px] text-gray-600 font-medium">Primary Status: <span class="font-bold text-[#1B254B]">{{ app.primaryStatus }}</span></p>
-                                <p class="text-[12px] text-gray-600 font-medium">Secondary Status: <span class="font-bold text-[#1B254B]">{{ app.secondaryStatus }}</span></p>
+                                <p class="text-[12px] text-gray-600 font-medium">Primary Status: <span
+                                        class="font-bold text-[#1B254B]">{{ app.primaryStatus }}</span></p>
+                                <p class="text-[12px] text-gray-600 font-medium">Secondary Status: <span
+                                        class="font-bold text-[#1B254B]">{{ app.secondaryStatus }}</span></p>
                             </td>
                             <td class="px-6 py-6">
                                 <p class="text-[13px] font-bold text-[#1B254B]">{{ app.date }}</p>
                                 <p class="text-[11px] text-gray-500">{{ app.time }}</p>
                             </td>
                             <td class="px-6 py-6">
-                                <div class="w-8 h-8 rounded-full bg-[#EBF4FF] text-[#005082] flex items-center justify-center hover:bg-[#005082] hover:text-white transition-all cursor-pointer">
+                                <div
+                                    class="w-8 h-8 rounded-full bg-[#EBF4FF] text-[#005082] flex items-center justify-center hover:bg-[#005082] hover:text-white transition-all cursor-pointer">
                                     <span class="material-icons-outlined text-[18px]">visibility</span>
                                 </div>
                             </td>
