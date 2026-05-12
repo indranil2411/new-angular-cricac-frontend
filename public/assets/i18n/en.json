@@ -1,0 +1,878 @@
+{
+    "HEADER": {
+        "SEARCH": "Search Here",
+        "SELECT_LANGUAGE": "Select Language",
+        "PROFILE": "Profile",
+        "MANAGE-USER-LIST": "Manage User List",
+        "CHANGE_PASSWORD": "Change Password",
+        "LOGOUT": "Logout"
+    },
+    "SIDEBAR": {
+        "HEADER": {
+            "TITLE": "Agent",
+            "LANGUAGE": "Language"
+        },
+        "MENUS": {
+            "DASHBOARD": {
+                "TEXT": "Dashboard"
+            },
+            "POST": {
+                "TEXT": "Post"
+            },
+            "QUIZ": {
+                "TEXT": "Quiz"
+            },
+            "RESULTS": {
+                "TEXT": "Results"
+            },
+            "CATEGORIES": {
+                "TEXT": "Categories"
+            },
+            "USERS": {
+                "TEXT": "Users"
+            },
+            "APPLICATION_HISTORY": {
+                "TEXT": "Application History"
+            },
+            "ENQUIRY_LIST": {
+                "TEXT": "Enquiry"
+            },
+            "SEARCH_COURSE": {
+                "TEXT": "Search Courses"
+            },
+            "SUGGEDT_UNI": {
+                "TEXT": "Suggest Universities"
+            },
+            "PAYMENT": {
+                "TEXT": "Finance"
+            },
+            "ACCOUNT": {
+                "TEXT": "Account"
+            },
+            "COMMISSION": {
+                "TEXT": "Commission"
+            },
+            "PRO_COMMISSION": {
+                "TEXT": "Promotional Commission"
+            },
+            "ACO_COMMISSION": {
+                "TEXT": "Accommodation Commission"
+            },
+            "ADD_NEW_APPLICATION": {
+                "TEXT": "Add New Application"
+            },
+            "AGENT_BADGE": {
+                "TEXT": "Your Current Category: "
+            },
+            "URM_UNIVERSITY": {
+                "TEXT": "Partner Universities"
+            },
+            "ENTRY_REQUIREMENTS": {
+                "TEXT": "Entry Requirements"
+            },
+            "PG_ENTRY_REQUIREMENTS": {
+                "TEXT": "PG Entry Requirements"
+            },
+            "UG_ENTRY_REQUIREMENTS": {
+                "TEXT": "UG Entry Requirements"
+            },
+            "CALENDER": {
+                "TEXT": "Calendar"
+            },
+            "RESOURCE": {
+                "TEXT": "Resource"
+            },
+            "ACCOMODATION": {
+                "TEXT": "Accommodation"
+            },
+            "AMBER": {
+                "TEXT": "Amber"
+            },
+            "UNIVERSITY_LIVING": {
+                "TEXT": "University Living"
+            },
+            "LOAN": {
+                "TEXT": "Loan"
+            },
+            "STUDENT_LOAN": {
+                "TEXT": "Student Loan"
+            },
+            "ADDON_SERVICES": {
+                "TEXT": "Add-on Services"
+            },
+            "FOREX": {
+                "TEXT": "FOREX"
+            },
+            "NOTICE": {
+                "TEXT": "Notice"
+            },
+            "WEBINAR": {
+                "TEXT": "Webinar"
+            },
+            "CRIZAC_MAIL": {
+                "TEXT":"Crizac Mail"
+            },
+            "INBOX": {
+                "TEXT":"Inbox"
+            },
+            "SENT": {
+                "TEXT":"Sent"
+            },
+            "IMPORTANT": {
+                "TEXT":"Important"
+            },
+            "ARCHIVE": {
+                "TEXT":"Archive"
+            },
+            "DELETED": {
+                "TEXT":"Deleted"
+            },
+            "PRESENTATION": {
+                "TEXT":"Training Hub"
+            },
+            "APPLICATION_DEADLINE": {
+                "TEXT":"University Deadline"
+            },
+            "PROMOTION": {
+                "TEXT":"Promotional Deals"
+            }
+        }
+    },
+    "ADD": "Add",
+    "EDIT": "Edit",
+    "REMOVE": "Remove",
+    "COUNTRY_NAME": "Country Name",
+    "COMPANY_URL": "Company Url",
+    "COUNTRY_URL": "Company Url",
+    "TENANT_NAME": "Tenant Name",
+    "ACTION": "Action",
+    "DASHBOARD": {
+        "TITLE": "Dashboard",
+        "TOTAL_APPLICATION": "Total Applications",
+        "APPLICATION_PROCESSED": "Applications Processed",
+        "WITH_CAS_TEAM": "With CAS Team",
+        "CASE_CLOSED": "Case Closed (Inc. Not Processed)",
+        "DASHBOARD_NOTICE_TITLE": "Important Notices",
+        "NOTICE_VIEW_ALL_BTN": "View All",
+        "LATEST_APPLICATION": "Latest Applications"
+    },
+    "TENANT": {
+        "TITLE": "Tenant",
+        "TENANT_LIST": "Tenant Lists"
+    },
+    "CREATE_TENANT": {
+        "TITLE": "Create Tenant",
+        "GENERAL_TAB": {
+            "COUNTRY_URL": "Country Url",
+            "COUNTRY_URL_PLACEHOLDER": "Please Enter Country Url",
+            "ADDRESS": "Address",
+            "ADDRESS_PLACEHOLDER": "Please Enter Address",
+            "TENANT_NAME": "Store Name/ Tenant Name",
+            "TENANT_NAME_PLACEHOLDER": "Please Enter Store Name/Tenant Name",
+            "EMAIL": "Email",
+            "EMAIL_PLACEHOLDER": "Please Enter Email",
+            "STORE_NAME": "Store Owner/User Name",
+            "STORE_NAME_PLACEHOLDER": "Please select Store Owner",
+            "TELEPHONE": "Telephone",
+            "TELEPHONE_PLACEHOLDER": "Please Enter Telephone"
+        },
+        "LOCAL_TAB": {
+            "COUNTRY": "Country",
+            "COUNTRY_PLACEHOLDER": "Please select Country",
+            "STATE": "Region / State",
+            "STATE_PLACEHOLDER": "Please select Region / State",
+            "LANGUAGE": "Language",
+            "LANGUAGE_PLACEHOLDER": "Please select Language"
+        },
+        "OPTION": {
+            "DEFAULT_ITEMS_PER_PAGE": "Default Items Per Page",
+            "DEFAULT_ITEMS_PER_PAGE_PAYLOAD": "Please Enter Default Items Per Page"
+        },
+        "MAIL": {
+            "MAIL_PROTOCOL": "Mail Protocol",
+            "MAIL_PROTOCOL_PLACEHOLDER": "Please select Mail Protocol",
+            "SMTP_PASSWORD": "SMTP Password",
+            "SMTP_PASSWORD_PLACEHOLDER": "Please Enter SMTP Password",
+            "MAIL_PARAMETERS": "Mail Parameters",
+            "MAIL_PARAMETERS_PLACEHOLDER": "Please Enter Mail Parameters",
+            "SMTP_PORT": "SMTP Port",
+            "SMTP_PORT_PLACEHOLDER": "Please Enter SMTP Port",
+            "SMTP_HOSTNAME": "SMTP Hostname",
+            "SMTP_HOSTNAME_PLACEHOLDER": "Please Enter SMTP Hostname",
+            "SMTP_TIMEOUT": "SMTP Timeout",
+            "SMTP_TIMEOUT_PLACEHOLDER": "Please Enter SMTP Timeout",
+            "SMTP_USERNAME": "SMTP Username",
+            "SMTP_USERNAME_PLACEHOLDER": "Please Enter SMTP Username",
+            "ADDITIONAL_MAILS": "Additional Alert E-Mails",
+            "ADDITIONAL_MAILS_PLACEHOLDER": "Please Enter Additional Alert E-Mails"
+        }
+    },
+    "SUB_TENANT": {
+        "TITLE": "Sub Tenant",
+        "SUB_TENANT_LIST": "Sub Tenant Lists"
+    },
+    "POST": {
+        "TITLE": "Posts",
+        "POST_LIST": "Posts Lists"
+    },
+    "QUIZ": {
+        "TITLE": "Quizzes",
+        "POST_LIST": "Quizzes Lists"
+    },
+    "RESULTS": {
+        "TITLE": "Results",
+        "POST_LIST": "Results Lists"
+    },
+    "CATEGORIES": {
+        "TITLE": "Categories",
+        "POST_LIST": "Categories Lists"
+    },
+    "USERS": {
+        "TITLE": "Users",
+        "POST_LIST": "Users Lists"
+    },
+    "HOME_PAGE": {
+        "COPYRIGHT": "© 2024 Crizac Ltd. All rights reserved. Terms of Use | Privacy Policy | Refund Policy"
+    },
+    "ENTRY_REQUIREMENTS": {
+        "TITLE": "Entry Requirements",
+        "SEARCH_BY_COURSE": "Search by Course Name",
+        "SELECT_ENGLISH": "Select English Requirement",
+        "SELECT_ENGLISH_YES": "Yes",
+        "SELECT_ENGLISH_NO": "No",
+        "SELECT_CREDIBILITY": "Select Credibility",
+        "PG_ENTRY_REQUIREMENT": "PG Entry Reuirements",
+        "UG_ENTRY_REQUIREMENT": "UG Entry Reuirements",
+        "SELECT_COURSE_TYPE": "Select Course Type",
+        "SELECT_CREDIBILITY_YES": "Yes",
+        "SELECT_CREDIBILITY_NO": "No",
+        "ENTRY_REQUIREMENTS_LABEL": "Entry Requirements",
+        "SELECT_REQUIREMENTS": " Select Requirements",
+        "PG_REQUIREMENTS": " PG Entry Requirements",
+        "UG_REQUIREMENTS": "UG Entry Requirements",
+        "ALL_FILTERS": "All Filters",
+        "CLEAR_ALL": "Clear ALL",
+        "UNI_NAME": "Stirling University",
+        "UNI_ENGLISH_REQUIREMENTS_LABEL": " English Requirement",
+        "UNI_CREDIBILITY_LABEL": " Credibility",
+        "UNI_ENGLISH_REQUIREMENTS_IELTS": " IELTS",
+        "UNI_ENGLISH_REQUIREMENTS_YES": "YES",
+        "UNI_ENGLISH_REQUIREMENTS_DETAILS": "DETAILS",
+        "UNI_ENGLISH_REQUIREMENTS_PG_BUTTON": "PG Entry Requirements",
+        "UNI_ENGLISH_REQUIREMENTS_UG_BUTTON": "UG Entry Requirements",
+        "DETIALS_UNINAME_LABEL": "University Name",
+        "DETIALS_UNINAME": "University of Strathclyde Glasgow",
+        "DETIALS_ENG_REQUIREMENT_LABEL": "English Requirement",
+        "DETIALS_ENG_REQUIREMENT": "12th English State Board 70",
+        "DETIALS_ACADEMIC_REQUIREMENT_LABEL": "Academic Requirement",
+        "DETIALS_ACADEMIC_REQUIREMENT": "dETAILS WILL BE FETCHED FROM THE db",
+        "OFFER_TIMELINE_LABEL": "Offer Timeline",
+        "OFFER_TIMELINE": "2 working days except few courses which approval",
+        "CREDIBILITY_LABEL": "Credibility",
+        "CREDIBILITY": "YES",
+        "YES": "Yes",
+        "NO": "No",
+        "FINANCE_LABEL": "Finance",
+        "FINANCE": "5000 gbp",
+        "NO_DATA": "No data.",
+        "DETAILS": "Details"
+    },
+    "PAYMENT": {
+        "TITLE": "Payment",
+        "PAY_FEES": "Pay Fees",
+        "CLAIM_COMMISSION": "Claim Commission",
+        "PROMOTIONAL_COMMISSION": "Promotional Commission",
+        "PAID_STUDENTS": "Paid Students",
+        "LEDGER": "Ledger",
+        "COMMISSION_INDIA": "Commission Structure (India)",
+        "COMMISSION_GLOBAL": "Commission Structure (Rest of the World)",
+        "CLAIM_COMMISSION_FILTER": "Filter",
+        "CLAIM_COMMISSION_THIS_MONTH": "This Month",
+        "CLAIM_COMMISSION_THIS_YEAR": "This Year",
+        "CLAIM_COMMISSION_ALL_TIME": "All Time",
+        "CLAIM_COMMISSION_BANK_DETAILS": "Bank Details",
+        "CLAIM_COMMISSION_THIS_MONTH_BANK_DETAILS": "This Month",
+        "CLAIM_COMMISSION_THIS_YEAR_BANK_DETAILS": "This Year",
+        "CLAIM_COMMISSION_ALL_TIME_BANK_DETAILS": "All Time",
+        "CAMS_ID": "CAMS ID",
+        "STUDENT_NAME": "Student Name",
+        "FEE": "Fee (GBP)",
+        "COMMISSION": "Commission",
+        "AMOUNT": "Amount",
+        "EDIT": "Edit"
+    },
+    "COMMISSION": {
+        "TITLEINDIA": "Commission Structure India for",
+        "TITLEWORLD": "Commission Rest of the World for",
+        "LEDGER": "Company Financial Report",
+        "DOWNLOAD": "Download Commission",
+        "SL_NO":"SL No.",
+        "UNIVERSITY":"University Name",
+        "TERRITORIES": "Territories",
+        "FIRSTTWOSEM" : "First Two Semester of tuition fees Payable to you",
+        "APPLICATION" : "Application Fees",
+        "CITY_CAMPUS" : "City/ Campus",
+        "PROVINCE" : "Provinces",
+        "COUNTRIESWE" : "Countries we can accept applications from",
+        "COUNTRY": "Country",
+        "TIER": "Tier",
+        "BASE_COMMISSION": "Standard commission",
+        "PROMOTIONAL_COMMISSION": "Promotional Tiered commission",
+        "AOA_ACCEPTABLE": "AoA Acceptable",
+        "AOA_COMMISSION": "AoA Commission",
+        "COA_ACCEPTABLE": "CoA Acceptable",
+        "COA_COMMISSION": "CoA Commission",
+        "OFBASE_COMMISSION": "of Standard commission",
+        "TUTION_FEES": "Tuition Fees",
+        "TUTION_FEES_DESCRIPTION": "to be paid before Commission becomes payable",
+        "COMMENT": "Comment",
+        "COUNTRY_": "Country"
+    },
+    "SEARCH_COURSE": {
+        "TITLE": "Course",
+        "STUDENTS_ELIGIBILITY": "Student Eligibility",
+        "SEARCH_COURSE_NAME_LABEL": "Search by Course Name",
+        "SEARCH_COURSE_UNIVERSITY_NAME_LABEL": "University Name",
+        "YES": "Yes",
+        "NO": "No",
+        "STUDENT_NATIONALITY": "Student Nationality",
+        "SELECT_NATIONALITY": "Please select nationality first",
+        "COURSE_LIST_UNI_NAME": "Anglia Ruskin University",
+        "COURSE_LIST_UNI_PLACE": "Yorkshire & The Humber",
+        "COURSE_LIST_COURSE_TYPE": "Undergraduate",
+        "COURSE_LIST_TUITION_FEE_LABEL": " Tuition Fee:",
+        "COURSE_LIST_TUITION_FEE": "$2000",
+        "COURSE_LIST_APPLICATION_FEE_LABEL": " Application Fee:",
+        "COURSE_LIST_DURATION_LABEL": " Duration:",
+        "COURSE_LIST_DURATION": "3 Years",
+        "COURSE_LIST_DETAILS_BUTTON": "Details",
+        "COURSE_LITS_APPLY_BUTTON": " Apply Now",
+        "UNIVERSITY_EXPORT": "Export Universities",
+        "COURSE_LIST_APPLICATION_FEE": "$50",
+        "COURSE_LIST_COURSE_NAME": " BSc (Hons) Data Science and Artificial Intelligence",
+        "COURSE_TYPE": "Course Type",
+        "ENQUIRY_COUNTRY_LIST": "Selet Enquiry Country",
+        "ALL_TYPES": "ALL FILTERS",
+        "TYPES": "FILTERS",
+        "FILTER": "FILTER",
+        "APPLY_FILTER": "APPLY FILTER",
+        "CLEAR_ALL": "CLEAR ALL",
+        "CLEAR": "CLEAR",
+        "SELECT_VIEW": "Select View",
+        "COURSE_DETAILS_TITLE": "Course Details",
+        "COURSE_DETAILS_COURSE_INFORMATION": " Course Information",
+        "COURSE_DETAILS_GENERAL_REQUIREMETN": " General Entry Requirement",
+        "COURSE_DETAILS_ENGLISH_REQUIREMENT": " General English Requirement",
+        "COURSE_DETAILS_TIME_LINE": " Time Line",
+        "COURSE_DETAILS_COURSE_NAME_LABEL": " Course Name",
+        "COURSE_DETAILS_COURSE_NAME": " BSc (Hons) Adult Nursing (Harrogate & District NHS Foundation Trust)",
+        "COURSE_DETAILS_LOCATION_LABEL": " Location",
+        "COURSE_DETAILS_COURSE_LABEL": " Course",
+        "SEARCH_COURSE_DETAILS_COURSE_TYPE_LABEL": " Course Type",
+        "SEARCH_COURSE_DETAILS_COURSE_TYPE": " Undergraduate ",
+        "SEARCH_COURSE_DETAILS_TUITION_FEE_LABEL": " Course Fee ",
+        "SEARCH_COURSE_DETAILS_TUITION_FEE": " £3200 ",
+        "SEARCH_COURSE_DETAILS_APPLICATION_FEE_LABEL": " Application Fee ",
+        "SEARCH_COURSE_DETAILS_APPLICATION_FEE": " $256 ",
+        "SEARCH_COURSE_DETAILS_DURATION_LABEL": "Duration",
+        "SEARCH_COURSE_DETAILS_DURATION": "3 YEARS",
+        "SEARCH_COURSE_DETAILS_DETAILS": "Details",
+        "SEARCH_COURSE_DETAILS_APPLY_BUTTON": "Apply Now",
+        "COURSE_DETAILS_UNIVERSITY_LABEL": "University",
+        "COURSE_DETAILS_UNIVERSITY": "Anglia Ruskin University",
+        "COURSE_DETAILS_LOCATIO_LABEL": "Location",
+        "COURSE_DETAILS_LOCATION": "Yorkshire & The Humber",
+        "COURSE_DETAILS_COURSE_TYPE_LABEL": "Course Type",
+        "COURSE_DETAILS_COURSE_TYPE": "Undergraduate",
+        "COURSE_DETAILS_TUITION_FEE_LABEL": "Tuition Fee",
+        "COURSE_DETAILS_TUITION_FEE": "$2000",
+        "COURSE_DETAILS_APPLICATION_FEE_LABEL": "Application Fee",
+        "COURSE_DETAILS_APPLICATION_FEE": "£ 38.5",
+        "DURATION_LABEL": "Duration",
+        "DURATION": "3 Years",
+        "COURSE_FILTER_ALL_FILTER": " All Filter",
+        "COURSE_FILTER_CLEAR_ALL": "CLEAR ALL",
+        "COURSE_FILTER_APPLY": "APPLY",
+        "COURSE_FILTER_SELECT_UNIVERSITY": "Select University",
+        "COURSE_FILTER_COURSE_TYPE": "Course Type",
+        "COURSE_FILTER_SELECT_TYPE": "Select Type",
+        "COURSE_FILTER_COURSE_INTAKE": "Course Intake",
+        "COURSE_FILTER_COURSE_DESTINATION": "Source Country",
+        "COURSE_FILTER_SELECT_INTAKE": "Select Intake",
+        "COURSE_FILTER_PLACEMENT": "Placement",
+        "COURSE_FILTER_SELECT": "Select",
+        "COURSE_FILTER_ENTRY_REQUIREMENT": "Academic Entry Requirement",
+        "COURSE_FILTER_LOCATION": "Location",
+        "COURSE_FILTER_ENGLISH_REQUIREMENT": "English Requirement",
+        "COURSE_FILTER_ENGLISH_WAIVE": "English Waiver",
+        "COURSE_FILTER_LATERAL": "Top-up or Lateral Entry",
+        "FIND_NAME": "Find name...",
+        "NO_MATCH_FIND_NAME": "No matching name found",
+        "NATIONLITY": "Nationality",
+        "FIND_COUNTRY": "Find country...",
+        "FIND_UNIVERSITY":"Find university name",
+        "NO_MATCH_DATA_NAME":"No matching data found",
+        "COURSE_FILTER_SELECT_COUNTRY":"Select Country"
+    },
+    "URM_UNIVERSITY": {
+        "TITLE": "Partner Universities",
+        "SEARCH_COURSE_LABEL": "Search by Course Name",
+        "SEARCH": "Search",
+        "SELECT_URM_LABEL": "Select URM Name",
+        "SELECT_URM_LABEL_YES": "Yes",
+        "SELECT_URM_LABEL_NO": "No",
+        "CLEAR_ALL": "CLEAR ALL",
+        "ALL_FILTERS": "ALL FILTERS",
+        "COURSE_NAME": "Course Name",
+        "URM_NAME": "URM Name",
+        "NAME": "Name",
+        "MOBILE_NO": "Mobile No.",
+        "URM_UNIVERSITY_FILTER_TITLE": "All Filter",
+        "URM_UNIVERSITY_FILTER_CLEAR_ALL": "CLEAR ALL",
+        "URM_UNIVERSITY_FILTER_APPLY": "APPLY",
+        "URM_UNIVERSITY_SELECT_UNI_LABEL": "Select University",
+        "URM_UNIVERSITY_COURSE_TYPE_LABEL": "Course Type",
+        "URM_UNIVERSITY_SELECT_TYPE_LABEL": "Select Type",
+        "URM_UNIVERSITY_COURSE_INTAKE_LABEL": "Course Intake",
+        "URM_UNIVERSITY_SELECT_INTAKE_LABEL": "Select Intake"
+    },
+    "APPLICATION_HISTORY": {
+        "TITLE": "Application History",
+        "ADD_NEW_APPLICATION": "Add New Application",
+        "APPLICATION_ID": "CAMS ID/Application ID",
+        "APPLICATION_ID_PLACEHOLDER": "Enter cams ID / application ID",
+        "PASSPORT_NUMBER": "Passport Number",
+        "STUDENT_NAME": "Student Name",
+        "ALL_FILTERS": "ALL FILTERS",
+        "CLEAR_ALL": "CLEAR ALL",
+        "APPLICAITON_ID_FILTER_BADGE": "Application ID ",
+        "PASSPORT_FILTER_BADGE": "Passport Number",
+        "STUDENT_NAME_FILTER_BADGE": "Student Name",
+        "DOWNLOAD_DATA": " Download All Student Data",
+        "CAMS_ID_TABLE": "CAMS ID",
+        "STUDENT_NAME_TABLE": "Student Details",
+        "PASSPORT_NO_TABLE": "Passport No",
+        "UNI_TABLE": "University Name",
+        "COURSE_NAME_TABLE": "Course Name",
+        "STATUS_TABLE": "Application Status",
+        "PRIMARY_STATUS_TABLE": "Primary Status",
+        "SECONDARY_STATUS_TABLE": "Seconday Status",
+        "DATE_ADDED_TABLE": "Date",
+        "DATE_UPDATED_TABLE": "Date Modified",
+        "ACTION_TABLE": "Action",
+        "FILTER_TITLE": "All Filter",
+        "FILTER_CLEAR_ALL": "Clear",
+        "FILTER_APPLY_BUTTON": "Apply",
+        "FILTER_SELECT_UNI_LABEL": "Select University",
+        "FILTER_SELECT_UNI_PLACEHOLDER": "Select University",
+        "FILTER_COURSE_INTAKE_LABEL": "Course Intake",
+        "FILTER_SELECT_INTAKE_PLACEHOLDER": "Select Intake",
+        "FILTER_APPLICATION_STATUS_LABEL": "Application Status",
+        "FILTER_APPLICATION_STATUS_PLACEHOLDER": "Select",
+        "FILTER_USER_NAME_LABEL": "Counsellor Name",
+        "FILTER_USER_NAME_PLACEHOLDER": "Select",
+        "FILTER_LATEST_COMMS_LABEL": "Latest Communication",
+        "FILTER_LATEST_COMMS_PLACEHOLDER": "Select",
+        "ADD_NEW_APPLICATION_TITLE": "Apply New Course For Same Student",
+        "STUDENT_DETAILS": "Student Details",
+        "DOCUMENTS": "Documents",
+        "CALL_RECORDING": "Call Recordings",
+        "COMMENTS": "Comments",
+        "UNIVERSITY_COMMUNITY": "University Communication",
+        "COURSE_DETAILS": "Course Details",
+        "UNIVERSITY": "University",
+        "COURSE_NAME": "Course Name",
+        "COURSE_INTAKE": "Course Intake",
+        "TUITION_FEES": "Tution Fees",
+        "COA": "Change of Agent",
+        "AOA": "Appointment of Agent",
+        "SPONSORSHIP_LETTER": "Sponsorship Letter",
+        "NOL": "No Objection Letter",
+        "CAS_REQUEST_FORM": "CAS Request Form",
+        "VIEW_PROFILE": "View Profile",
+        "CAMS_ID": "CAMS ID",
+        "STUDENTS_ID": "Student ID",
+        "DATE_TIME": "Date & Time Added",
+        "STUDENT_PASSPORT": "Student Passport No",
+        "STUDENT_DOB": "Student Date of Birth",
+        "STUDENT_EMAIL": "Student E-Mail",
+        "STUDENT_PHONE": "Student Phone No",
+        "COMMUNICATION_EMAIL": "Communication E-Mail ID",
+        "COMMUNICATION_PHONE": "Communication Phone No.",
+        "URM_DETAILS": "URM Details",
+        "URM_NAME": "Name",
+        "URM_NUMBER": "Number",
+        "UPLOAD_FILES": "Uploaded Files",
+        "UPLOAD_DOC": "Please Upload only COLOR SCAN COPY",
+        "UPLOAD_BTN": "Upload",
+        "AGENT_COMM_STATUS": "Agent Communication Status",
+        "STATUS": "Status",
+        "COMMENT": "Comment",
+        "DATE_ADDED": "Date Added",
+        "SELECT_COMMENT_TYPE": "Select Comment Type",
+        "TYPE_COMMENT": "Type Comment",
+        "FROM": "From",
+        "SUBJECT": "Subject",
+        "DATE": "Date",
+        "ASSIGN_DATE": "Assign Date",
+        "NO_DATA_FOUND": "No data found",
+        "SL_NO": "Sl No.",
+        "CALL_DATE": "Call Date",
+        "CALL_TIME": "Call Time",
+        "CALL_DURATION": "Call Duration",
+        "CALL_TYPE": "Call Type",
+        "CALL_FROM": "Call From",
+        "CALL_TO": "Call To",
+        "CALL_STATUS": "Call Status",
+        "CHANGE_OF_AGENT": "Change of Agent",
+        "DATE_FORMATED": "DD/MM/YYYY",
+        "INVALID_DATE": "Invalid Date",
+        "To": "To",
+        "GREET": "Dear Sir/Madam",
+        "SUBJECT_MATTER_FIRST": "I am writing to officially appoint Crizac Ltd as my new designated agent to represent and assist me in matters related to my admission process and visa application, for my intended course of study",
+        "SUBJECT_MATTER_SECOND": "I am quite satisfied with Crizac services and guidance and wish to take their assistance going forward and I do not wish to continue with my previous agent. I hereby provide my consent for Crizac to engage in communication with the University on my behalf. Furthermore, I grant permission for the University to share all relevant updates regarding my application with Crizac.",
+        "KIND_REGARDS": "Kind regards",
+        "STUDENT_DOB_COA": "Student DOB:",
+        "STUDENT_PASSPORT_NUMBER": "Student Passport No:",
+        "APPOINTMENT_OF_AGENT": "Appointment of Agent",
+        "DOWNLOAD_LETTER": "Download Change of Agent Letter",
+        "APPLY_NEW_COURSE": " Apply For New Course",
+        "SELECT": "Select",
+        "SELECT_COUNTRY": "Select Country of Student Passport",
+        "COUNTRY_STUDENT_PASSPORT": " Country of Student Passport",
+        "COUNTRY": "Country",
+        "INTAKE": "Intake",
+        "COURSE_TYPE": "Course Type",
+        "COURSE": "Course",
+        "ADD_NEW_APPLICATION_BTN": "Apply New Course",
+        "FIND_NAME": "Find name...",
+        "SELECT_COURSE_TYPE": "Select Course Type",
+        "SELECT_COURSE": "Select Course",
+        "SELECT_UNIVERSITY": "Select University",
+        "CASE_OWNER": "Case Owner",
+        "SENIOR_MANAGEMENT": "Senior Management",
+        "DOCUMENT_DOWNLOADS": "Document Downloads",
+        "ADD_COMMENT": "Add comments",
+        "DETAILS": "Details",
+        "ACCOUNT": "Account",
+        "BANK_ACCOUNT_DETAILS": "Bank Account Details",
+        "UPDATE_BANK_DETAILS_NOW": "Update Bank Details Now",
+        "VAT": "VAT",
+        "EXPECTED_COMMISSION": "Expected Commission",
+        "COMMISSION_IN_PROCESS": "Commission In Process",
+        "READY_FOR_PAYMENT": "Ready For Payment",
+        "PAYMENT_ID": "Payment Id",
+        "AMOUNT_PAYABLE": "Amount Payable",
+        "AMOUNT_PAID": "Amount Paid",
+        "ADJUSTMENT": "Adjustment",
+        "BALANCE": "Balance",
+         "DOWNLOAD_": "Download",
+         "COMMISSION": "Commission",
+         "SELECT_DESTINATION_COUNTRY": "Select Destination Country",
+         "SELECT_COUNTRY_OF_PASSPORT": "Select Country of Passport of Student (Source Country)",
+         "RESET": "Reset",
+         "COMMISSION_NOTICE": "Please note that below commission is inclusive of all taxes (Except UK VAT). You are responsible for paying any direct or indirect taxes on the commission earned.",
+         "PROMOTIONAL_COMMISSION": "Promotional Commission",
+         "COMPOSE_EMAIL": "Compose Mail",
+         "SEARCH_BY" : "Search by From/Subject/Body",
+         "COMPOSE": "Compose",
+         "JRM_DETAILS": "SRM Details",
+         "OTHERS": "Others"
+    },
+    "ELIGIBILITY" : {
+        "TITLE": "Eligibility Check",
+        "SELECT_YOUR_COUNTRY": "Please Select Your Desired Country",
+        "SELECT_EDUCATION": "Select Education",
+        "SELECT_COUNTRY": "Select Country",
+        "YES": "Yes",
+        "NO": "No",
+        "VISA_TYPE": "Visa Type",
+        "UNIVERSITY_COUNTRY": "University Country",
+        "GPA": "Country Specific GPA",
+        "NEXT": "Next",
+        "SELECT_DEGREE": "Select Degree",
+        "SELECT_STATE": "Select State",
+        "HEIGHT_LEVEL": "What is your highest level of education?",
+        "COUNTRY_OF": "What is your country of residence?",
+        "STATE_OF": "What is your state of residence?",
+        "VISA": "Do you have any visa refusal?",
+        "INTAKE": "Intake Preferences",
+        "OPEN_INTAKE": "Suggest Universities Based On Open Intake?",
+        "_INTAKE": "Intake",
+         "EDUCATION": "Educational Background",
+         "EDUCATION_COUNTRY": "Country of Education",
+         "STATUS" : "Status",
+         "YEAR_PASSING": "Year of Passing",
+         "UNIVER_YOUR": "Your University",
+         "BACKLOG": "Backlogs",
+         "EDU_LEVEL": "Education Level",
+         "DEGREE" : "Degree",
+         "OVERALL_GRADE": "What is your most recent overall grade?",
+         "GRADE_SCHEME": "Grading Scheme",
+         "GRADE_AVG": "Grading Marks",
+         "BACK": "Back",
+         "ACCEPTED_ENGLISH_TESTS": "Accepted English Tests",
+         "ENGLISH_PROFICIENCY_TESTS_QUESTION": "Have you taken any English Proficiency Tests?",
+         "MATH_IN_HIGHER_SECONDARY_SCHOOL_QUESTION": "Have you taken math in higher secondary school?",
+         "APPLY_NOW": "Apply Now",
+         "UNIVERSITIES": "Universities",
+         "NO_DATA_FOUND": "No data found",
+         "ENQUIRE_NOW": "Enquire Now",
+         "ENGLISH_TESTS": "English Tests",
+         "INTAKE_PREFERENCE": "Intake Preference",
+         "BOARD": "Degree",
+         "SELECT_BOARD": "Select Degree"
+    },
+    "NOTIFICATION": {
+        "ALL_TITLE": "All Notification"
+    },
+    "OTHER_SERVICES": {
+        "TEXT": "OTHER SERVICES"
+    },
+    "ADD_NEW_APPLICATION": {
+        "TEXT": "Add New Application"
+    },
+    "PROMOTIONAL_COMMISSION": {
+        "TEXT": "Promotional Commission",
+        "DATE": "September 2024"
+    },
+    "PROFILE": {
+        "TEXT": "Profile",
+        "TABS": {
+            "ADMINISTRATOR_DETAIILS": "User Details",
+            "COMPANY_DETAILS": "Company Details",
+            "BANK_DETAILS": "Bank Details",
+            "DOCUMENTS": "Documents",
+            "UPLOAD_LOGO": "Company Logo"
+        },
+        "ADMINISTRATOR_DETAIILS": {
+            "FIRST_NAME": "First Name",
+            "LAST_NAME": "Last Name",
+            "EMAIL_ID": "Email ID",
+            "MOBILE_NO": "Business Owner Phone Number",
+            "TEL_NO": "Telephone No",
+            "WHATSAPP_NO": "Whatsapp No",
+            "CONFIRMATION": {
+                "TEXT": "Do you want all the Applications Update to Your Admin E-Mail ID? *",
+                "YES": "Yes",
+                "NO": "No"
+            },
+            "UPDATE_BTN": "UPDATE MY DETAILS",
+            "ADD_AVATAR": "Add profile avatar"
+        },
+        "COMPANY_DETAILS": {
+            "NAME_BUSINESS_OWNER": "Name Of The Business Owner",
+            "EMAIL_BUSINESS": "E-mail Of Business Owner",
+            "COMPANY_NAME": "Company Name",
+            "WEBSITE": "Web Site",
+            "ADDRESS": "Address",
+            "COUNTRY": "Country",
+            "STATE": "State",
+            "CITY": "City",
+            "POST_CODE": "Post Code",
+            "UPDATE_BTN": "UPDATE COMPANY DETAILS"
+        },
+        "BANK_DETAILS": {
+            "BANK_ACCOUNT_NAME": "Business Account Name",
+            "BANK_ACCOUNT_NUMBER": "Business Account Number",
+            "BANK_NAME": "Bank Name",
+            "BRANCH_ADDRESS": "Branch Address",
+            "SWIFT": "SWIFT Code",
+            "IBAN_IFSC_CODE": "IBAN/ BIC /IFSC Code",
+            "SORT_CODE": "Sort Code",
+            "PAN_NO": "PAN No",
+            "GST_NO": "GST No",
+            "UPDATE_BTN": "UPDATE PAYMENT DETAILS",
+            "DATA_TABLE": {
+                "BANK_ACCOUNT_NAME": "Business Account Name",
+                "BANK_ACCOUNT_NUMBER": "Bank Account Number",
+                "BANK_NAME": "Bank Name",
+                "BRANCH_ADDRESS": "Branch Address",
+                "SWIFT": "SWIFT Code /Sort Code",
+                "IBAN_IFSC_CODE": "IBAN/ BIC /IFSC Code",
+                "SORT_CODE": "Sort Code"
+            }
+        },
+        "DOCUMENTS": {
+            "UPLOAD_SCAN_COPY_DOCUMENTS": "Please Upload only COLOR SCAN COPY",
+            "UPDATE_BTN": "Upload a file",
+            "UPDATE_FILE": "Upload the file",
+            "CLICK_TO_UPLOAD": "Please click on the upload now",
+            "DATA_TABLE": {
+                "FILE_NAME": "File Name",
+                "VIEW": "View",
+                "DATE_ADDED": "Date Added"
+            }
+        },
+        "UPLOAD_LOGO": {
+            "UPLOAD_SCAN_COPY_DOCUMENTS": "Please Upload only COLOR SCAN COPY",
+            "UPDATE_BTN": "Upload file",
+            "UPLOAD_LOGO_BTN": "Upload Logo",
+            "CLICK_TO_UPLOAD": "Please click on the upload now"
+        }
+    },
+    "CHANGE_PASSWORD": {
+        "TEXT": "Change Password",
+        "OLD_PASSWORD": "Old Password",
+        "OLD_PASSWORD_EXAMPLE": "1xX!@#$",
+        "OLD_PASSWORD_PLACEHOLDER": "Enter old password",
+        "NEW_PASSWORD_PLACEHOLDER": "Enter new password",
+        "NEW_CONFIRM_PASSWORD_PLACEHOLDER": "Enter confirm password",
+        "OLD_PASSWORD_REQUIRED": "Old Password is required",
+        "NEW_PASSWORD": "New Password",
+        "VALIDATION_REQUIRED": "New Password is required",
+        "VALIDATION_MINILENGTH": "Password should be atleast 8 characters long",
+        "VALIDATION_UPPERCASE": "At least one uppercase required",
+        "VALIDATION_LOWERCASE": "At least one lowecase required",
+        "VALIDATION_NUMBER": "At least one number required",
+        "CONFIRM_PASSWORD": "Confirm Password",
+        "MATCH_PASSWORD": "Password does not match.",
+        "CONTINUE": "Continue"
+    },
+    "MANAGE_USER_LIST": {
+        "TEXT": "Manage User",
+        "ADD_COUNSELLOR": "Add Counsellor",
+        "EDIT_COUNSELLOR": "Edit Counsellor",
+        "ADD_USER_BTN": "ADD USER",
+        "DATA_TABLE": {
+            "NAME": "Name",
+            "EMAIL": "E-Mail ID",
+            "MOBILE_NO": "Mobile No",
+            "APPLICATION_OF_USER": "Application Of User",
+            "ACTION": "Action",
+            "UNBLOCK": "Unblocked",
+            "BLOCK": "Blocked",
+            "RESEND_INVITE": "Resend Invite",
+            "EDIT_DETAILS": "Edit Details"
+        },
+        "FIRST_NAME": "First Name",
+        "LAST_NAME": "Last Name",
+        "EMAIL": "Email",
+        "MOBILE_NO": "Mobile No",
+        "WHATSAPP_NO": "Whatsapp No",
+        "DISPLAY_APPLICAITON_USER": "Display Application Of User",
+        "DISPLAY_APPLICAITON_USER_PLACEHOLDER": "Select here",
+        "WARNING_OF_NOMATCH": "No matching name found",
+        "SELECT_ALL": "Select All",
+        "SEARCH": "Search",
+        "REGISTER": "Register",
+        "UPDATE": "Update"
+    },
+    "LOGIN": {
+        "EMAIL_ADDRESS": "Email Address",
+        "PASSWORD": "Password",
+        "REMENBER_ME": "Forgotten Password",
+        "FORGOT_PASSWORD": "FORGOT PASSWORD",
+        "EMAIL_PLACEHOLDER": "Enter email address",
+        "PASSWORD_PLACEHOLDER": "Enter your password",
+        "DO_YOU_HAVE_ACCOUNT": "Don’t have an Account",
+        "GET_STARTED": "GET STARTED",
+        "SIGN_IN_TO_JOIN": "Sign-in to Join",
+        "PORTAL_CRIZAC": "The Crizac Ltd. Portal",
+        "COPYRIGHT_MARK": "© 2024 Crizac Ltd. All rights reserved. Terms of Use | Privacy Policy | Refund Policy",
+        "LOGIN_BTN": "LOGIN"
+    },
+    "NO_DATA_FOUND": "No data found",
+    "SUCCESS_TOASTER": "Success",
+    "ALREADY_READ": "Successfully read",
+    "SUCCESS_STATUS_UPDATE": "Status updated successfully",
+    "DISMISS_ERROR": "dismissThisNotice has error with noticeSeenAdmin API",
+    "SORRY_TOASTER": "Sorry",
+    "FAILED_TOASTER": "Failed",
+    "FILE_INVALID": "Invalid file path",
+    "EDIT_TOASTER": "Counsellor Detail is edited",
+    "ADD_TOASTER": "Counsellor Detail is added",
+    "WRONG_TOASTER": "Something has gone wrong",
+    "STATUS_CHANGED": "Status changed ",
+    "EDITED_DETAILS": "Details are edited",
+    "IS_ADDED": "is added",
+    "UPDATED_COMPANY_DETAILS": "Company details are updated",
+    "FILE_UPLOADED": "File Uploaded",
+    "FILE_UPLOADED_TABLE": "Please check in documents list",
+    "SEND_INVITATION": "Invitation Send!",
+    "CANNOT_ADD_COUNSELLOR": "Email already exists",
+    "ADDED_COUNSELLOR": "This counsellor is already added",
+    "SUCCESSFULL_PASSWORD_CHANGE": "Change Password Succesful",
+    "OLD_PASSWORD_NOT_MATCHING": "Old Password Not Matching",
+    "ERROR": "ERROR",
+    "PASSPORT_VERIFIED_SUCCESS": "Passport verified successfully",
+    "PASSPORT_VERIFIED_FAILED": "Passport verification Failed",
+    "COURSE_VERIFIED_TOAST": "Course is already applied!!",
+    "APPLICATION_SUBMITTED_TOAST": "Application Submitted Successfully",
+    "DOCUMENT_UPLOADED_SUCCESFULLY": "Document uploaded successfully",
+    "SELECT_FILE": "Please select file to upload",
+    "LARGE_FILE": "Large file size",
+    "FILE_NOT_ALLOWED": "File not allowed",
+    "WEBINAR": {
+        "TITLE": "Important Webinar Updates",
+        "TABLE_TITLE": "Title",
+        "TABLE_DESCRIPTION": "Description",
+        "TABLE_ADDED": "Date Added",
+        "TABLE_WEBINAR": "View Webinar"
+    },
+    "PROMOTION": {
+        "TITLE": "Promotional Deals",
+        "TABLE_TITLE": "Title",
+        "TABLE_DESCRIPTION": "Description",
+        "TABLE_ADDED": "Date Added",
+        "TABLE_WEBINAR": "View Webinar"
+    },
+    "NOTICE": {
+        "TITLE": "Important Updates",
+        "TABLE_TITLE": "Title",
+        "TABLE_DESCRIPTION": "Description",
+        "TABLE_DATE_ADDED": "Date Added",
+        "TABLE_NOTICE": "View Notice"
+
+    },
+    "VALIDATE_PASSPORT":{
+        "TITLE":"Validate Passport",
+        "SELECTED_COURSE":"Selected Course",
+        "DETAILS":"Details",
+        "UPLOAD_TEXT":"Please Upload only Colour Scan Copy",
+        "SKIP":"Skip",
+        "VALIDATE_PASSPORT":"Validate Passport",
+        "UPLOAD_DOCUMENT_LABEL":"Please upload colour scan copy of passport only"
+    },
+    "PROCESS_APPLICATION":{
+        "TITLE": "Process Application",
+        "SELECTED_COURSE": "Selected Course",
+        "DETAILS": "Details",
+        "COURSE_INTAKE": "Course Intake",
+        "SELECT_COURSE_INTAKE": "Select Intake",
+        "COUNTRY": "Country",
+        "SELECT_COUNTRY": "Select Country",
+        "STUDENT_FIRST_NAME": "Student First Name",
+        "STUDENT_LAST_NAME": "Student Last Name",
+        "ENTER_FIRST_NAME": "Enter First Name.",
+        "ENTER_LAST_NAME": "Enter Last Name.",
+        "STUDENT_PASSPORT": "Student Passport No.",
+        "STUDENT_EMAIL": "Student Email ID",
+        "ENTER_STUDENT_EMAIL": "Enter Student Email ID",
+        "EMAIL_NOT_EMPTY_VALIDATION": "Email required.",
+        "ENTER_EMAIL": "Enter Email ID.",
+        "EMAIL_VALIDATION": "Valid email needed",
+        "STUDENT_WHATSAPP": "Student Whatsapp Number",
+        "NUMBER_REQUIRED": "Number required.",
+        "MINIMUM_DIGIT_REQUIRED": "Number must be at least 7 digits long.",
+        "MAXIMUM_DIGIT_REQUIRED": "Number cannot be more than 14 digits long.",
+        "STATE": "State",
+        "PINCODE": "Pincode",
+        "ADDRESS": "Address Line 1",
+        "ADDRESS2": "Address Line 2",
+        "CITY": "City",
+        "EMAIL_ID_COUNSELLOR": "Email ID of Counsellor",
+        "COUNSELLOR_NUMBER": "Counsellor Number",
+        "VISA_REFUSAL": "Any Previous Visa Refusal",
+        "YES": "Yes",
+        "NO": "No",
+        "GENDER": "Gender",
+        "MALE": "Male",
+        "FEMALE": "Female",
+        "REASON_VISA_REFUSAL": "Enter Reason for Visa Refusal",
+        "COUNTINUE": "Continue",
+        "BACK": "Go Back",
+        "SELECT_STATE": "Select State",
+        "ENTER_COUNSELLOR_EMAIL": "Enter Email ID of Counsellor"
+    }
+}

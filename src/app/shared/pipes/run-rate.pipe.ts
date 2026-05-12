@@ -1,0 +1,1 @@
+// Placeholder for src/app/shared/pipes/run-rate.pipe.ts

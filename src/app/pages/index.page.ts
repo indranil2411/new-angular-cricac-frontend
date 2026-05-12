@@ -1,12 +1,11 @@
 import { Component } from '@angular/core';
-
-import { AnalogWelcome } from './analog-welcome';
+import { CrizacHome } from './crizac-home/crizac-home';
 
 @Component({
   selector: 'app-home',
-  imports: [AnalogWelcome],
+  imports: [CrizacHome],
   template: `
-     <app-analog-welcome/>
+     <app-crizac-home/>
   `,
 })
-export default class Home {}
+export default class Home { }

@@ -1,0 +1,1 @@
+// Placeholder for src/app/shared/directives/highlight.directive.ts
