@@ -15,7 +15,7 @@ export class AuthenticationService {
         private localStorageService: LocalStorageService
     ) { }
 
-    login(payload: any): Observable<any> {
+    loginV2(payload: any): Observable<any> {
         return this.http.post(`${this.apiUrl}agentAuth/login`, payload);
     }
 
@@ -25,6 +25,14 @@ export class AuthenticationService {
 
     getAccessToken(refreshToken: string): Observable<any> {
         return this.http.post(`${this.apiUrl}agentAuth/refreshWebToken`, { token: refreshToken });
+    }
+
+    termsAndCondition(email: string, tenantId: string): Observable<any> {
+        return this.http.get(`${this.apiUrl}agents/checkTermsAndCond?email=${email}&tenantId=${tenantId}`);
+    }
+
+    checkShowTechnicalSupportButtonOrNot(): Observable<any> {
+        return this.http.get(`${this.apiUrl}tenant?skip=0&limit=10&id=1`);
     }
 
     // Add other methods as needed

@@ -1,81 +1,109 @@
-<div class="min-h-screen bg-[#F0F7FC] flex flex-col font-sans">
-    <main class="flex-grow flex items-center justify-center p-4 md:p-8">
-        <div
-            class="w-full max-w-5xl bg-white rounded-xl shadow-lg flex flex-col md:flex-row overflow-hidden min-h-[600px]">
-
+<div class="min-h-screen bg-white flex flex-col font-['Inter']">
+    <main class="flex-grow flex items-center justify-center py-12 px-6 md:px-16 lg:px-32">
+        <div class="w-full max-w-[1000px] bg-white rounded-xl shadow-[0_0_20px_rgba(0,0,0,0.05)] border border-gray-100 flex flex-col md:flex-row overflow-hidden">
+            
             <!-- Form Section -->
-            <div class="w-full md:w-[45%] p-10 md:p-14 flex flex-col">
+            <div class="w-full md:w-1/2 p-8 lg:p-12">
                 <div class="mb-10">
-                    <img src="/assets/img/svg/crizac-logo.svg" alt="Crizac Logo" class="h-14 w-fit" />
+                    <img src="/assets/img/svg/crizac-logo.svg" alt="Crizac Logo" class="h-10 mb-8" />
                 </div>
 
                 <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="space-y-6">
+                    <!-- Email field -->
                     <div class="space-y-2">
-                        <label class="block text-[14px] font-medium text-[#2E3337]">
-                            E-mail Address
-                        </label>
-                        <input type="email" formControlName="email" placeholder="Enter e-mail address"
-                            class="w-full px-4 py-3.5 rounded-md border border-[#E0E6EA] bg-[#F0F7FC] focus:outline-none focus:ring-1 focus:ring-[#FF6525] transition-all placeholder:text-gray-400 text-sm" />
+                        <label class="text-[13px] font-semibold text-[#4A5568]">E-mail Address</label>
+                        <input type="email" formControlName="email" (blur)="onEmailBlur()"
+                            placeholder="kunal@crizac.com"
+                            class="w-full px-4 py-3 bg-[#EBF4FF] border-none rounded-lg text-[14px] focus:ring-2 focus:ring-[#005082] outline-none transition-all" />
                     </div>
 
+                    <!-- Password field -->
                     <div class="space-y-2">
-                        <label class="block text-[14px] font-medium text-[#2E3337]">
-                            Password
-                        </label>
-                        <div
-                            class="flex rounded-md border border-[#E0E6EA] overflow-hidden focus-within:ring-1 focus-within:ring-[#FF6525] transition-all">
+                        <label class="text-[13px] font-semibold text-[#4A5568]">Password</label>
+                        <div class="relative">
                             <input [type]="hidePassword() ? 'password' : 'text'" formControlName="password"
-                                placeholder="Enter password"
-                                class="flex-grow px-4 py-3.5 bg-[#F0F7FC] focus:outline-none placeholder:text-gray-400 text-sm" />
-                            <!-- <div (click)="togglePassword()"
-                                class="px-4 bg-white border-l border-[#E0E6EA] text-gray-500 hover:text-black flex items-center justify-center transition-colors cursor-pointer">
-                                <svg *ngIf="hidePassword()" xmlns="http://www.w3.org/2000/svg" fill="none"
-                                    viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88" />
+                                placeholder="••••••••"
+                                class="w-full px-4 py-3 bg-[#EBF4FF] border-none rounded-lg text-[14px] focus:ring-2 focus:ring-[#005082] outline-none transition-all" />
+                            <button type="button" (click)="togglePassword()"
+                                class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#005082]">
+                                <svg *ngIf="hidePassword()" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88" />
                                 </svg>
-                                <svg *ngIf="!hidePassword()" xmlns="http://www.w3.org/2000/svg" fill="none"
-                                    viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M2.036 12.322a1.012 1.012 0 0 1 0-.644C3.483 8.653 7.142 5.5 12 5.5c4.858 0 8.517 3.153 9.964 6.178.112.233.112.465 0 .698C20.517 15.347 16.858 18.5 12 18.5c-4.858 0-8.517-3.153-9.964-6.178Z" />
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                                <svg *ngIf="!hidePassword()" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.644C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12.a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
                                 </svg>
-                            </div> -->
+                            </button>
                         </div>
                     </div>
 
-                    <div class="flex items-center justify-between pt-2">
+                    <div class="flex items-center justify-between">
                         <label class="flex items-center gap-2 cursor-pointer group">
-                            <input type="checkbox" formControlName="rememberMe"
-                                class="w-4 h-4 rounded border-gray-300 text-[#FF6525] focus:ring-[#FF6525]" />
-                            <span class="text-[13px] font-medium text-[#2E3337]">Remember Me</span>
+                            <input type="checkbox" formControlName="rememberMe" class="w-4 h-4 rounded border-gray-300 text-[#005082] focus:ring-[#005082]" />
+                            <span class="text-[13px] text-[#4A5568] group-hover:text-black transition-colors">Remember Me</span>
                         </label>
-                        <a href="#" class="text-[12px] font-bold text-[#005082] uppercase tracking-wide">Forgotten
-                            Password?</a>
+                        <a href="#" class="text-[12px] font-bold text-[#4A5568] uppercase tracking-wide hover:text-[#005082]">FORGOTTEN PASSWORD?</a>
                     </div>
 
-                    <button type="submit" [disabled]="loginForm.invalid || loading()"
-                        class="w-full py-4 bg-[#FF6525] hover:bg-[#e55a21] text-white rounded-md text-[14px] font-bold uppercase tracking-wider transition-colors shadow-md disabled:opacity-70 disabled:cursor-not-allowed">
+                    <!-- Captcha Section -->
+                    <div *ngIf="showCaptcha()" class="space-y-4 pt-2 border-t border-gray-50">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[13px] font-semibold text-[#4A5568]">Captcha ( <span class="text-[11px] font-normal text-gray-500">Enter the code in the box below</span> )</span>
+                            <button type="button" (click)="generateCaptcha()" class="text-[11px] text-[#005082] flex items-center gap-1 hover:underline">
+                                Regenerate Captcha 
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-3 h-3">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" />
+                                </svg>
+                            </button>
+                        </div>
+                        
+                        <div class="captcha-bg h-12 flex items-center justify-center tracking-[1em] text-[20px] font-bold text-red-600 rounded select-none">
+                            {{ captchaValue().split('').join(' ') }}
+                        </div>
+
+                        <div class="flex gap-2">
+                            <input type="text" [value]="enteredCaptcha()" (input)="enteredCaptcha.set($any($event.target).value)"
+                                placeholder="Enter Captcha"
+                                [disabled]="captchaVerified()"
+                                class="flex-grow px-4 py-3 bg-white border border-gray-300 rounded-lg text-[14px] focus:ring-2 focus:ring-[#005082] outline-none transition-all disabled:bg-gray-50" />
+                            <button type="button" (click)="checkCaptcha()" [disabled]="captchaVerified()"
+                                class="bg-[#FF6525] text-white px-6 py-3 rounded-lg font-bold text-[14px] hover:bg-[#e55a20] disabled:bg-green-500 disabled:opacity-100 transition-all">
+                                {{ captchaVerified() ? '✓ VERIFIED' : 'CHECK' }}
+                            </button>
+                        </div>
+
+                        <label class="flex items-start gap-2 cursor-pointer group">
+                            <input type="checkbox" formControlName="trustedDevice" class="w-4 h-4 mt-0.5 rounded border-gray-300 text-red-600 focus:ring-red-500" />
+                            <span class="text-[13px] text-red-600 font-bold leading-tight">Trusted device (Don't show me Captcha again)</span>
+                        </label>
+
+                        <label class="flex items-center gap-2 cursor-pointer group pt-2">
+                            <input type="checkbox" formControlName="isCheckedTandC" class="w-4 h-4 rounded border-gray-300 text-[#005082] focus:ring-[#005082]" />
+                            <span class="text-[13px] text-[#4A5568]">I accept the <a href="#" class="text-[#005082] hover:underline">Terms & Conditions</a></span>
+                        </label>
+                    </div>
+
+                    <button type="submit" [disabled]="loading() || (showCaptcha() && !captchaVerified())"
+                        class="w-full py-4 bg-[#FF6525] hover:bg-[#e55a20] text-white rounded-lg text-[14px] font-bold uppercase tracking-wider transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 disabled:opacity-70 disabled:cursor-not-allowed">
                         {{ loading() ? 'Logging in...' : 'AGENT LOGIN' }}
                     </button>
 
-                    <div class="pt-8 flex items-center justify-between text-[12px]">
-                        <span class="font-bold text-[#2E3337] uppercase tracking-wide">Don't have an account?</span>
-                        <a href="#" class="font-bold text-[#005082] uppercase tracking-wide">Get Started</a>
+                    <div class="pt-6 flex items-center justify-between text-[12px]">
+                        <span class="font-bold text-[#4A5568] uppercase tracking-wide">DON'T HAVE AN ACCOUNT?</span>
+                        <a href="#" class="font-bold text-[#005082] uppercase tracking-wide hover:underline">GET STARTED</a>
                     </div>
                 </form>
             </div>
 
             <!-- Image Section -->
-            <div
-                class="hidden md:flex w-full md:w-[55%] bg-[#FBFDFE] border-l border-[#E0E6EA] flex-col relative overflow-hidden">
-                <div class="p-12 pb-0 relative z-10">
-                    <p class="text-[14px] font-medium text-[#2E3337] mb-1">Welcome to</p>
-                    <p class="text-[24px] font-bold text-[#005082]">The Crizac Limited Portal</p>
+            <div class="hidden md:block w-1/2 bg-[#EBF4FF] relative overflow-hidden">
+                <div class="p-12 relative z-10">
+                    <p class="text-[18px] text-[#4A5568] mb-2">Welcome to</p>
+                    <h2 class="text-[32px] font-bold text-[#005082] leading-tight">The Crizac Limited Portal</h2>
                 </div>
-                <div class="flex-grow relative mt-auto">
-                    <img src="/assets/img/login_images/login_page_5.png" alt="Portal Illustration"
+                <!-- Background Illustration -->
+                <div class="absolute bottom-0 right-0 w-full h-[70%]">
+                    <img src="/assets/img/login_images/login_image1.svg" alt="Illustration" 
                         class="absolute bottom-0 left-0 w-full object-contain object-bottom" />
                 </div>
             </div>
@@ -84,10 +112,11 @@
     </main>
 
     <app-footer />
-
-    <footer class="bg-black border-t border-[#E7EDF0] px-6 py-8 text-center">
-        <p class="text-[12px] text-[#fff]">
-            Technical Support (Phone & Whatsapp) : +91 81009 64456
-        </p>
-    </footer>
 </div>
+
+<style>
+.captcha-bg {
+    background-color: #f0f0f0;
+    background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(0,0,0,0.03) 10px, rgba(0,0,0,0.03) 20px);
+}
+</style>
