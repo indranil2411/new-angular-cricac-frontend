@@ -1,0 +1,113 @@
+<aside class="w-64 bg-white border-r border-gray-200 flex flex-col z-20 overflow-y-auto h-full scrollbar-hide">
+    <!-- Logo Section -->
+    <div class="p-6 border-b border-gray-100 flex items-center justify-center">
+        <img src="/assets/img/svg/crizac-logo.svg" alt="Crizac" class="h-8">
+    </div>
+
+    <!-- Navigation -->
+    <nav class="flex-grow p-4 space-y-1">
+        <!-- Dashboard (Active) -->
+        <div class="flex items-center justify-between px-4 py-3 rounded-lg cursor-pointer transition-all bg-[#FFF5F1] group relative">
+            <div class="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 bg-[#FF6525] rounded-r-full"></div>
+            <div class="flex items-center gap-3">
+                <span class="material-icons-outlined text-[20px] text-[#FF6525]">dashboard</span>
+                <span class="text-[14px] font-bold text-[#FF6525]">Dashboard</span>
+            </div>
+        </div>
+
+        <!-- Application History -->
+        <div class="flex items-center gap-3 px-4 py-3 text-[14px] font-medium text-[#64748B] hover:bg-gray-50 hover:text-[#005082] rounded-lg cursor-pointer transition-all">
+            <span class="material-icons-outlined text-[20px]">description</span>
+            Application History
+        </div>
+
+        <!-- Dropdowns Section -->
+        <div class="space-y-1">
+            <!-- CRIZAC MAIL -->
+            <div>
+                <div (click)="toggleMenu('mail')" 
+                    class="flex items-center justify-between px-4 py-3 text-[14px] font-medium text-[#64748B] hover:bg-gray-50 rounded-lg cursor-pointer transition-all">
+                    <div class="flex items-center gap-3">
+                        <span class="material-icons-outlined text-[20px]">mail_outline</span>
+                        Crizac Mail
+                    </div>
+                    <span class="material-icons-outlined text-[18px] transition-transform" [class.rotate-180]="isMailOpen()">expand_more</span>
+                </div>
+                
+                <div *ngIf="isMailOpen()" class="mt-1 space-y-1 animate-fadeIn">
+                    <div class="flex items-center justify-between px-4 py-2 ml-4 text-[13px] font-medium text-[#64748B] hover:text-[#005082] rounded-md cursor-pointer transition-colors">
+                        Inbox <span class="border border-[#FF6525] text-[#FF6525] text-[10px] font-bold px-2 py-0.5 rounded-full">99+</span>
+                    </div>
+                    <div class="flex items-center justify-between px-4 py-2 ml-4 text-[13px] font-medium text-[#64748B] hover:text-[#005082] rounded-md cursor-pointer transition-colors">
+                        Sent <span class="border border-[#FF6525] text-[#FF6525] text-[10px] font-bold px-2 py-0.5 rounded-full">30</span>
+                    </div>
+                    <div class="flex items-center justify-between px-4 py-2 ml-4 text-[13px] font-medium text-[#64748B] hover:text-[#005082] rounded-md cursor-pointer transition-colors">
+                        Important <span class="border border-[#FF6525] text-[#FF6525] text-[10px] font-bold px-2 py-0.5 rounded-full">1</span>
+                    </div>
+                    <div class="px-4 py-2 ml-4 text-[13px] font-medium text-[#64748B] hover:text-[#005082] rounded-md cursor-pointer transition-colors">Archive</div>
+                    <div class="flex items-center justify-between px-4 py-2 ml-4 text-[13px] font-medium text-[#64748B] hover:text-[#005082] rounded-md cursor-pointer transition-colors">
+                        Deleted <span class="border border-[#FF6525] text-[#FF6525] text-[10px] font-bold px-2 py-0.5 rounded-full">99+</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ENQUIRY/SEARCH -->
+            <div (click)="toggleMenu('enquiry')" 
+                class="flex items-center justify-between px-4 py-3 text-[14px] font-medium text-[#64748B] hover:bg-gray-50 rounded-lg cursor-pointer transition-all">
+                <div class="flex items-center gap-3">
+                    <span class="material-icons-outlined text-[20px]">help_outline</span>
+                    Enquiry/Search
+                </div>
+                <span class="material-icons-outlined text-[18px]">chevron_right</span>
+            </div>
+
+            <!-- ADD-ON SERVICES -->
+            <div (click)="toggleMenu('addon')" 
+                class="flex items-center justify-between px-4 py-3 text-[14px] font-medium text-[#64748B] hover:bg-gray-50 rounded-lg cursor-pointer transition-all">
+                <div class="flex items-center gap-3">
+                    <span class="material-icons-outlined text-[20px]">extension</span>
+                    Add-on Services
+                </div>
+                <span class="material-icons-outlined text-[18px]">chevron_right</span>
+            </div>
+
+            <!-- FINANCE -->
+            <div (click)="toggleMenu('finance')" 
+                class="flex items-center justify-between px-4 py-3 text-[14px] font-medium text-[#64748B] hover:bg-gray-50 rounded-lg cursor-pointer transition-all">
+                <div class="flex items-center gap-3">
+                    <span class="material-icons-outlined text-[20px]">payments</span>
+                    Finance
+                </div>
+                <span class="material-icons-outlined text-[18px]">chevron_right</span>
+            </div>
+
+            <!-- OTHER -->
+            <div (click)="toggleMenu('other')" 
+                class="flex items-center justify-between px-4 py-3 text-[14px] font-medium text-[#64748B] hover:bg-gray-50 rounded-lg cursor-pointer transition-all">
+                <div class="flex items-center gap-3">
+                    <span class="material-icons-outlined text-[20px]">more_horiz</span>
+                    Other
+                </div>
+                <span class="material-icons-outlined text-[18px]">chevron_right</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Footer -->
+    <div class="p-6 border-t border-gray-100 text-center">
+        <p class="text-[11px] text-gray-400 font-medium leading-relaxed">
+            © 2026 <span class="font-bold text-gray-500">Crizac Limited</span> - All Rights Reserved.<br>
+            V : 0.0.37
+        </p>
+    </div>
+</aside>
+
+<style>
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-3px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fadeIn {
+        animation: fadeIn 0.15s ease-out forwards;
+    }
+</style>

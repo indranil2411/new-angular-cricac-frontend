@@ -1,11 +1,12 @@
 import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { LocalStorageService } from '../../core/services/localStorage/localStorage.service';
+import { AgentLayoutComponent } from '../../shared/components/agent-layout/agent-layout.component';
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, AgentLayoutComponent],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.css'
 })
@@ -66,19 +67,5 @@ export class DashboardComponent {
 
   constructor(private localStorageService: LocalStorageService) {
     this.user.set(this.localStorageService.getUser());
-  }
-
-  isMailOpen = signal(true);
-  isEnquiryOpen = signal(false);
-  isAddonOpen = signal(false);
-  isFinanceOpen = signal(false);
-  isOtherOpen = signal(false);
-
-  toggleMenu(menu: string) {
-    if (menu === 'mail') this.isMailOpen.update(v => !v);
-    if (menu === 'enquiry') this.isEnquiryOpen.update(v => !v);
-    if (menu === 'addon') this.isAddonOpen.update(v => !v);
-    if (menu === 'finance') this.isFinanceOpen.update(v => !v);
-    if (menu === 'other') this.isOtherOpen.update(v => !v);
   }
 }
