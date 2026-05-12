@@ -1,4 +1,6 @@
 export const environment = {
+    production: true,
+    envName: 'Production',
     baseURL: 'https://api-prod.crizac.com/v1/api/',
     baseURLv2: 'https://api-prod.crizac.com/v2/api/',
     baseURLv3: 'https://api-prod.crizac.com/v3/api/',
