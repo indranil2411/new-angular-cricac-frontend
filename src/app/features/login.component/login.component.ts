@@ -3,7 +3,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { SharedModule } from '../../shared/shared.module';
 
 @Component({
-  selector: 'app-login.component',
+  selector: 'app-login-component',
   imports: [SharedModule],
   templateUrl: './login.component.html',
   styleUrl: './login.component.css',
