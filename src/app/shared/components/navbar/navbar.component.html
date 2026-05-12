@@ -1,31 +1,58 @@
 <!-- Header -->
-<nav class="sticky top-0 z-50 flex items-center justify-between bg-white px-8 py-5 shadow-sm md:px-20 lg:px-32">
+<nav class="flex items-center justify-between bg-white px-6 py-2.5 shadow-sm md:px-16 lg:px-32">
     <div class="flex items-center">
-        <img src="/assets/img/svg/crizac-logo.svg" alt="Crizac Logo" class="h-10 md:h-11" />
+        <img src="/assets/img/svg/crizac-logo.svg" alt="Crizac Logo" class="h-8 md:h-9" />
     </div>
+
+    <!-- Desktop Menu -->
     <div class="hidden items-center space-x-12 lg:flex">
-        <a href="#" class="text-[14px] font-medium text-[#2E3337] hover:text-[#FF6525] transition-colors">About Us</a>
+        <a href="#" class="text-[14px] font-medium text-black hover:text-[#FF6525] transition-colors">About Us</a>
         <div class="group relative flex items-center gap-1.5 cursor-pointer">
-            <span class="text-[14px] font-medium text-[#2E3337] group-hover:text-[#FF6525] transition-colors">Investors</span>
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-3 h-3 text-[#2E3337] group-hover:text-[#FF6525] transition-colors">
+            <span class="text-[14px] font-medium text-black group-hover:text-[#FF6525] transition-colors">Investors</span>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-3 h-3 text-black group-hover:text-[#FF6525] transition-colors">
                 <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
             </svg>
         </div>
-        <a href="#" class="text-[14px] font-medium text-[#2E3337] hover:text-[#FF6525] transition-colors whitespace-nowrap">Partner With Us</a>
-        <a href="#" class="text-[14px] font-medium text-[#2E3337] hover:text-[#FF6525] transition-colors whitespace-nowrap">Book An Appointment</a>
-        <a href="#" class="text-[14px] font-medium text-[#2E3337] hover:text-[#FF6525] transition-colors">Contact Us</a>
-        <button class="px-10 py-3 text-[14px] font-bold">
+        <a href="#" class="text-[14px] font-medium text-black hover:text-[#FF6525] transition-colors whitespace-nowrap">Partner With Us</a>
+        <a href="#" class="text-[14px] font-medium text-black hover:text-[#FF6525] transition-colors whitespace-nowrap">Book An Appointment</a>
+        <a href="#" class="text-[14px] font-medium text-black hover:text-[#FF6525] transition-colors">Contact Us</a>
+        <button class="px-8 py-2.5 text-[14px] font-bold">
             LOGIN
         </button>
     </div>
-    <!-- Mobile Menu Toggle (simplified) -->
+
+    <!-- Mobile Menu Toggle -->
     <div class="lg:hidden">
-        <button class="text-[#2E3337]">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                stroke="currentColor" class="w-6 h-6">
+        <button (click)="toggleMobileMenu()" class="text-black p-2">
+            <svg *ngIf="!isMobileMenuOpen()" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                stroke="currentColor" class="w-7 h-7">
                 <path stroke-linecap="round" stroke-linejoin="round"
                     d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+            </svg>
+            <svg *ngIf="isMobileMenuOpen()" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-7 h-7">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
             </svg>
         </button>
     </div>
 </nav>
+
+<!-- Mobile Menu Overlay -->
+<div *ngIf="isMobileMenuOpen()" 
+     class="fixed inset-0 top-[60px] z-40 bg-white lg:hidden flex flex-col p-8 space-y-6 overflow-y-auto mobile-menu-enter">
+    <a (click)="toggleMobileMenu()" href="#" class="text-[18px] font-semibold text-black border-b border-gray-100 pb-4">About Us</a>
+    <div class="flex flex-col space-y-4 border-b border-gray-100 pb-4">
+        <div class="flex items-center justify-between">
+            <span class="text-[18px] font-semibold text-black">Investors</span>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg>
+        </div>
+    </div>
+    <a (click)="toggleMobileMenu()" href="#" class="text-[18px] font-semibold text-black border-b border-gray-100 pb-4">Partner With Us</a>
+    <a (click)="toggleMobileMenu()" href="#" class="text-[18px] font-semibold text-black border-b border-gray-100 pb-4">Book An Appointment</a>
+    <a (click)="toggleMobileMenu()" href="#" class="text-[18px] font-semibold text-black border-b border-gray-100 pb-4">Contact Us</a>
+    
+    <div class="pt-4">
+        <button (click)="toggleMobileMenu()" class="w-full py-4 text-[16px] font-bold">
+            LOGIN
+        </button>
+    </div>
+</div>
