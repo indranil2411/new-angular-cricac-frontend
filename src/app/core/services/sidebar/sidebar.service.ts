@@ -1,4 +1,5 @@
-import { Injectable, signal } from '@angular/core';
+import { Injectable, signal, PLATFORM_ID, Inject } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { Router, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs/operators';
 
@@ -6,15 +7,25 @@ import { filter } from 'rxjs/operators';
   providedIn: 'root'
 })
 export class SidebarService {
-  isCollapsed = signal(window.innerWidth < 1024);
+  isCollapsed = signal(true);
 
-  constructor(private router: Router) {
+  constructor(
+    private router: Router,
+    @Inject(PLATFORM_ID) private platformId: Object
+  ) {
+    // Initial state check on browser
+    if (isPlatformBrowser(this.platformId)) {
+      this.isCollapsed.set(window.innerWidth < 1024);
+    }
+
     // Auto-collapse sidebar on mobile after navigation
     this.router.events.pipe(
       filter(event => event instanceof NavigationEnd)
     ).subscribe(() => {
-      if (window.innerWidth < 1024) {
-        this.setCollapsed(true);
+      if (isPlatformBrowser(this.platformId)) {
+        if (window.innerWidth < 1024) {
+          this.setCollapsed(true);
+        }
       }
     });
   }

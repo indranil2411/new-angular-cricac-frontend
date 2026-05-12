@@ -41,7 +41,8 @@ async function encrypt(text: string): Promise<string> {
 }
 
 export const encryptInterceptor: HttpInterceptorFn = (req, next) => {
-    const url = new URL(req.urlWithParams, window.location.origin);
+    const origin = typeof window !== 'undefined' ? window.location.origin : 'http://localhost';
+    const url = new URL(req.urlWithParams, origin);
     const searchParams = new URLSearchParams(url.search);
     const lowerKeysToEncrypt = keysToEncrypt.map(k => k.toLowerCase());
     const paramPairs: string[] = [];

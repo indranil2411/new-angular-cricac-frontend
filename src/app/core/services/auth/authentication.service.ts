@@ -1,39 +1,42 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { environment } from '../../../../environments/environment';
+import { ApiService } from '../api.service';
 import { LocalStorageService } from '../localStorage/localStorage.service';
+import { HttpParams } from '@angular/common/http';
 
 @Injectable({
     providedIn: 'root',
 })
 export class AuthenticationService {
-    private apiUrl = environment.baseURL;
-
     constructor(
-        private http: HttpClient,
+        private api: ApiService,
         private localStorageService: LocalStorageService
     ) { }
 
     loginV2(payload: any): Observable<any> {
-        return this.http.post(`${this.apiUrl}agentAuth/login`, payload);
+        return this.api.post('agentAuth/login', payload);
     }
 
     logout(payload: any): Observable<any> {
-        return this.http.post(`${this.apiUrl}agentAuth/logout`, payload);
+        return this.api.post('agentAuth/logout', payload);
     }
 
     getAccessToken(refreshToken: string): Observable<any> {
-        return this.http.post(`${this.apiUrl}agentAuth/refreshWebToken`, { token: refreshToken });
+        return this.api.post('agentAuth/refreshWebToken', { token: refreshToken });
     }
 
     termsAndCondition(email: string, tenantId: string): Observable<any> {
-        return this.http.get(`${this.apiUrl}agents/checkTermsAndCond?email=${email}&tenantId=${tenantId}`);
+        const params = new HttpParams()
+            .set('email', email)
+            .set('tenantId', tenantId);
+        return this.api.get('agents/checkTermsAndCond', { params });
     }
 
     checkShowTechnicalSupportButtonOrNot(): Observable<any> {
-        return this.http.get(`${this.apiUrl}tenant?skip=0&limit=10&id=1`);
+        const params = new HttpParams()
+            .set('skip', '0')
+            .set('limit', '10')
+            .set('id', '1');
+        return this.api.get('tenant', { params });
     }
-
-    // Add other methods as needed
 }
