@@ -33,20 +33,94 @@
         </div>
 
         <!-- Utility & Profile -->
-        <div class="flex items-center gap-3 ml-2 pl-3 border-l border-white/20">
+        <div class="flex items-center gap-3 ml-2 pl-3 border-l border-white/20 relative">
             <div class="text-white hover:bg-white/10 p-2 rounded-lg cursor-pointer transition-all">
                 <span class="material-icons-outlined text-[26px]">paid</span>
             </div>
-            <div class="text-white hover:bg-white/10 p-2 rounded-lg cursor-pointer transition-all">
-                <span class="material-icons-outlined text-[26px]">headset_mic</span>
-            </div>
+            <div class="relative">
+                <div (click)="toggleHelp()" class="text-white hover:bg-white/10 p-2 rounded-lg cursor-pointer transition-all">
+                    <span class="material-icons-outlined text-[26px]">headset_mic</span>
+                </div>
 
-            <!-- User Profile -->
-            <div
-                class="w-10 h-10 bg-[#FFDDC1] rounded-full flex items-center justify-center text-[#FF6525] font-bold text-[16px] shadow-inner overflow-hidden border-2 border-white/20 cursor-pointer ml-2 hover:scale-105 transition-transform">
-                <img *ngIf="user()?.upload" [src]="user()?.upload" alt="Avatar" class="w-full h-full object-cover">
-                <span *ngIf="!user()?.upload">{{ user()?.firstName?.charAt(0) }}</span>
+                <!-- Help Dropdown Menu -->
+                <div *ngIf="isHelpOpen()" 
+                    class="absolute right-0 mt-2 w-72 bg-white rounded-xl shadow-2xl border border-gray-100 py-3 z-50 animate-fadeIn">
+                    <div class="px-5 py-2 mb-2 border-b border-gray-100">
+                        <span class="text-[13px] font-bold text-gray-500 uppercase tracking-wider">Help Desk</span>
+                    </div>
+                    
+                    <div class="px-5 space-y-4 mb-4">
+                        <div class="flex items-center justify-between group cursor-pointer">
+                            <span class="text-[15px] font-bold text-[#334155] tracking-tight">+91 3335094010</span>
+                            <span class="material-icons text-[20px] text-[#22C55E]">call</span>
+                        </div>
+                        <div class="flex items-center justify-between group cursor-pointer">
+                            <span class="text-[15px] font-bold text-[#334155] tracking-tight">+91 9147399718</span>
+                            <span class="material-icons text-[20px] text-[#22C55E]">whatsapp</span>
+                        </div>
+                    </div>
+
+                    <div class="px-5 py-2 mb-2 border-b border-gray-100">
+                        <span class="text-[13px] font-bold text-gray-500 uppercase tracking-wider">IT Support</span>
+                    </div>
+
+                    <div class="px-5 py-2">
+                        <div class="flex items-start gap-4 group cursor-pointer">
+                            <div class="mt-1">
+                                <span class="material-icons-outlined text-[20px] text-gray-400 group-hover:text-[#005082]">person_outline</span>
+                            </div>
+                            <div class="flex-grow">
+                                <div class="text-[14px] font-bold text-[#64748B]">Kunal Mondal</div>
+                                <div class="flex items-center justify-between mt-1">
+                                    <span class="text-[14px] font-bold text-[#334155] tracking-tight">+91 81009 64456</span>
+                                    <span class="material-icons text-[18px] text-[#22C55E]">call</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- User Profile & Dropdown -->
+            <div class="relative">
+                <div (click)="toggleProfile()" 
+                    class="w-10 h-10 bg-[#FFDDC1] rounded-full flex items-center justify-center text-[#FF6525] font-bold text-[16px] shadow-inner overflow-hidden border-2 border-white/20 cursor-pointer ml-2 hover:scale-105 transition-transform">
+                    <img *ngIf="user()?.upload" [src]="user()?.upload" alt="Avatar" class="w-full h-full object-cover">
+                    <span *ngIf="!user()?.upload">{{ user()?.firstName?.charAt(0) }}</span>
+                </div>
+
+                <!-- Dropdown Menu -->
+                <div *ngIf="isProfileOpen()" 
+                    class="absolute right-0 mt-2 w-56 bg-white rounded-xl shadow-2xl border border-gray-100 py-2 z-50 animate-fadeIn">
+                    <div class="flex items-center gap-3 px-4 py-2.5 hover:bg-gray-50 cursor-pointer transition-colors group">
+                        <span class="material-icons-outlined text-[20px] text-gray-400 group-hover:text-[#005082]">person</span>
+                        <span class="text-[14px] font-medium text-gray-700 group-hover:text-[#005082]">Profile</span>
+                    </div>
+                    <div class="flex items-center gap-3 px-4 py-2.5 hover:bg-gray-50 cursor-pointer transition-colors group">
+                        <span class="material-icons-outlined text-[20px] text-gray-400 group-hover:text-[#005082]">settings</span>
+                        <span class="text-[14px] font-medium text-gray-700 group-hover:text-[#005082]">Manage User List</span>
+                    </div>
+                    <div class="flex items-center gap-3 px-4 py-2.5 hover:bg-gray-50 cursor-pointer transition-colors group">
+                        <span class="material-icons-outlined text-[20px] text-gray-400 group-hover:text-[#005082]">edit</span>
+                        <span class="text-[14px] font-medium text-gray-700 group-hover:text-[#005082]">Change Password</span>
+                    </div>
+                    <div class="h-px bg-gray-100 my-1 mx-2"></div>
+                    <div (click)="logout()" class="flex items-center gap-3 px-4 py-2.5 hover:bg-red-50 cursor-pointer transition-colors group">
+                        <span class="material-icons-outlined text-[20px] text-gray-400 group-hover:text-red-600">power_settings_new</span>
+                        <span class="text-[14px] font-medium text-gray-700 group-hover:text-red-600">Logout</span>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 </header>
+
+<style>
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fadeIn {
+        animation: fadeIn 0.2s ease-out forwards;
+    }
+</style>

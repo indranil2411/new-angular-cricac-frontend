@@ -18,7 +18,7 @@ export class LocalStorageService {
     private backUpUniCountry = StorageConst.backUpUniCountry;
     private getApplicationIdKey = StorageConst.applicationId;
     private newApplicationSelection = StorageConst.newApplicationSelection;
-    
+
 
     checkProfileUpdate = new BehaviorSubject<boolean>(false);
     checkProfileUpdate$ = this.checkProfileUpdate.asObservable();
@@ -56,7 +56,18 @@ export class LocalStorageService {
     }
 
     clearAll(): void {
-        localStorage.clear();
+        localStorage.removeItem(this.access_token);
+        localStorage.removeItem(this.user_details);
+        localStorage.removeItem(this.refreshKey);
+        localStorage.removeItem(this.university_country);
+        localStorage.removeItem(this.all_countries);
+        localStorage.removeItem(this.current_ip_location);
+        localStorage.removeItem(this.upload_doc_restriction);
+        localStorage.removeItem(this.current_location_country);
+        localStorage.removeItem(this.university_country_list);
+        localStorage.removeItem(this.backUpUniCountry);
+        localStorage.removeItem(this.getApplicationIdKey);
+        localStorage.removeItem(this.newApplicationSelection);
     }
 
     isAuthenticated(): boolean {
@@ -192,7 +203,7 @@ export class LocalStorageService {
         const val = localStorage.getItem(StorageConst.uniCountryForCommission);
         return val ? JSON.parse(val) : null;
     }
-    
+
     setUpBackUpCountry(value: any): any {
         localStorage.setItem(this.backUpUniCountry, JSON.stringify(value));
     }
