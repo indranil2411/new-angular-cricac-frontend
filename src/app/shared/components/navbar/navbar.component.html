@@ -8,7 +8,8 @@
 
     <!-- Desktop Menu -->
     <div class="hidden items-center space-x-12 lg:flex">
-        <a routerLink="/about-us" class="text-[14px] font-medium text-black hover:text-[#FF6525] transition-colors">About Us</a>
+        <a routerLink="/about-us"
+            class="text-[14px] font-medium text-black hover:text-[#FF6525] transition-colors">About Us</a>
         <div class="group relative flex items-center gap-1.5 cursor-pointer">
             <span
                 class="text-[14px] font-medium text-black group-hover:text-[#FF6525] transition-colors">Investors</span>
@@ -20,7 +21,7 @@
         <a href="#"
             class="text-[14px] font-medium text-black hover:text-[#FF6525] transition-colors whitespace-nowrap">Partner
             With Us</a>
-        <a href="#"
+        <a href={{bookAnAppointmentUrl}} target="_blank"
             class="text-[14px] font-medium text-black hover:text-[#FF6525] transition-colors whitespace-nowrap">Book An
             Appointment</a>
         <a href="#" class="text-[14px] font-medium text-black hover:text-[#FF6525] transition-colors">Contact Us</a>
@@ -49,7 +50,7 @@
 <!-- Mobile Menu Overlay -->
 <div *ngIf="isMobileMenuOpen()"
     class="fixed inset-0 top-[60px] z-40 bg-white lg:hidden flex flex-col p-8 space-y-6 overflow-y-auto mobile-menu-enter">
-    <a (click)="toggleMobileMenu()" href="#"
+    <a (click)="toggleMobileMenu()" routerLink="/about-us"
         class="text-[18px] font-semibold text-black border-b border-gray-100 pb-4">About Us</a>
     <div class="flex flex-col space-y-4 border-b border-gray-100 pb-4">
         <div class="flex items-center justify-between">

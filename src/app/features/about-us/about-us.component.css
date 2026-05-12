@@ -1,0 +1,25 @@
+:host {
+    display: block;
+    width: 100%;
+}
+
+/* Custom font styles to match premium feel */
+h1, h2, h3 {
+    font-family: 'Inter', sans-serif;
+}
+
+/* Subtle animation for timeline cards */
+.grid > div {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.grid > div:hover {
+    transform: translateY(-4px);
+}
+
+/* Responsive adjustments for large images */
+@media (max-width: 1024px) {
+    img {
+        max-height: 400px;
+    }
+}

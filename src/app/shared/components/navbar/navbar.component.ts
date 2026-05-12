@@ -29,6 +29,8 @@ import { RouterLink } from '@angular/router';
 export class NavbarComponent {
   isMobileMenuOpen = signal(false);
 
+  bookAnAppointmentUrl = "https://bookings.cloud.microsoft/book/CrizacLimited1@crizac.co.uk/?ismsaljsauthenabled=true";
+
   toggleMobileMenu() {
     this.isMobileMenuOpen.update(open => !open);
   }

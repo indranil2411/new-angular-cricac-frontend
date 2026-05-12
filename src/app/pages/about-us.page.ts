@@ -1,9 +1,14 @@
 import { Component } from '@angular/core';
-import { AboutUsComponentTs } from '../features/about-us.component.ts/about-us.component.ts';
+import { AboutUsComponent } from '../features/about-us/about-us.component';
+import { SharedModule } from '../shared/shared.module';
 
 @Component({
     standalone: true,
-    imports: [AboutUsComponentTs],
-    template: `<app-about-us />`,
+    imports: [SharedModule, AboutUsComponent],
+    template: `
+      <app-navbar />
+      <app-about-us />
+      <app-footer />
+    `,
 })
 export default class AboutUsPage { }
