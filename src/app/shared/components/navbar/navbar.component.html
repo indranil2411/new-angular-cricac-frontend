@@ -12,11 +12,40 @@
             class="text-[14px] font-medium text-black hover:text-[#FF6525] transition-colors">About Us</a>
         <div class="group relative flex items-center gap-1.5 cursor-pointer">
             <span
-                class="text-[14px] font-medium text-black group-hover:text-[#FF6525] transition-colors">Investors</span>
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5"
-                stroke="currentColor" class="w-3 h-3 text-black group-hover:text-[#FF6525] transition-colors">
-                <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                class="text-[14px] font-medium  group-hover:text-[#FF6525] transition-colors">
+                Investors
+            </span>
+            <svg xmlns="http://www.w3.org/2000/svg"
+                fill="none" viewBox="0 0 24 24"
+                stroke-width="2.5" stroke="currentColor"
+                class="w-3 h-3 text-black group-hover:text-[#FF6525] transition-colors">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                    d="m19.5 8.25-7.5 7.5-7.5-7.5" />
             </svg>
+            <!-- Submenu -->
+            <div class="absolute top-full left-0 mt-3 w-72 bg-white shadow-lg rounded-lg 
+                    opacity-0 invisible group-hover:opacity-100 group-hover:visible 
+                    transition-all duration-200 z-50 max-h-auto overflow-y-auto">
+                <ul class="py-2 text-sm">
+                    <li><a [routerLink]="['/investor', 'board-directors']" class="block px-4 py-2 hover:bg-gray-100">Board of Directors</a></li>
+                    <li><a [routerLink]="['/investor', 'financial-results']" class="block px-4 py-2 hover:bg-gray-100">Financial Results & Annual Returns</a></li>
+                    <li><a [routerLink]="['/investor', 'corporate-governance']" class="block px-4 py-2 hover:bg-gray-100">Corporate Governance</a></li>
+                    <li><a [routerLink]="['/investor', 'shareholding-pattern']" class="block px-4 py-2 hover:bg-gray-100">Shareholding Pattern</a></li>
+                    <li><a [routerLink]="['/investor', 'other-disclosure']" class="block px-4 py-2 hover:bg-gray-100">Other Disclosure</a></li>
+                    <li><a [routerLink]="['/investor', 'industry-report']" class="block px-4 py-2 hover:bg-gray-100">Industry Report</a></li>
+                    <li><a [routerLink]="['/investor', 'prospectus']" class="block px-4 py-2 hover:bg-gray-100">Prospectus</a></li>
+                    <li><a [routerLink]="['/investor', 'material-contracts']" class="block px-4 py-2 hover:bg-gray-100">Material Contracts and Documents</a></li>
+                    <li><a [routerLink]="['/investor', 'price-band']" class="block px-4 py-2 hover:bg-gray-100">Pre-issue and Price Band Advertisement</a></li>
+                    <li><a [routerLink]="['/investor', 'ipo-audiovisual']" class="block px-4 py-2 hover:bg-gray-100">IPO - Audio Visual</a></li>
+                    <li><a [routerLink]="['/investor', 'dividend']" class="block px-4 py-2 hover:bg-gray-100">Dividend</a></li>
+                    <li><a [routerLink]="['/investor', 'disclosure-under-regulation-46-of-sebi-lodr']" class="block px-4 py-2 hover:bg-gray-100">
+                        Disclosure under Regulation 46 of SEBI LODR
+                    </a></li>
+                    <li><a [routerLink]="['/investor', 'investor-contact']" class="block px-4 py-2 hover:bg-gray-100">Investor Contact</a></li>
+                    <li><a [routerLink]="['/investor', 'stock-exchange']" class="block px-4 py-2 hover:bg-gray-100">Stock Exchange Intimation</a></li>
+                    <li><a [routerLink]="['/investor', 'shareholders-meeting']" class="block px-4 py-2 hover:bg-gray-100">Shareholder's Meeting</a></li>
+                </ul>
+            </div>
         </div>
         <a href="#"
             class="text-[14px] font-medium text-black hover:text-[#FF6525] transition-colors whitespace-nowrap">Partner
